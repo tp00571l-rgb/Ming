@@ -125,6 +125,9 @@
         html.dark .text-emerald-700 {
             color: #34d399;
         }
+        html.dark .text-emerald-900 {
+            color: #d1fae5;
+        }
         html.dark .hover\:text-slate-900:hover {
             color: #f8fafc;
         }
@@ -279,48 +282,146 @@
             color: #f8fafc;
             border: 1px solid #475569;
         }
+
+        /* Official Sign in with Google Material Button */
+        .gsi-material-button {
+            -moz-user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            -webkit-appearance: none;
+            background-color: #ffffff;
+            background-image: none;
+            border: 1px solid #747775;
+            border-radius: 4px;
+            box-sizing: border-box;
+            color: #1f1f1f;
+            cursor: pointer;
+            font-family: "Roboto", "Sarabun", arial, sans-serif;
+            font-size: 14px;
+            height: 40px;
+            letter-spacing: 0.25px;
+            outline: none;
+            overflow: hidden;
+            padding: 0 12px;
+            position: relative;
+            text-align: center;
+            transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+            vertical-align: middle;
+            white-space: nowrap;
+            width: auto;
+            max-width: 400px;
+            min-width: min-content;
+            display: inline-flex;
+            align-items: center;
+        }
+        .gsi-material-button .gsi-material-button-icon {
+            height: 20px;
+            margin-right: 12px;
+            min-width: 20px;
+            width: 20px;
+        }
+        .gsi-material-button .gsi-material-button-content-wrapper {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            height: 100%;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+        }
+        .gsi-material-button .gsi-material-button-contents {
+            flex-grow: 1;
+            font-family: "Roboto", "Sarabun", arial, sans-serif;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: top;
+        }
+        .gsi-material-button .gsi-material-button-state {
+            transition: opacity 0.218s;
+            bottom: 0;
+            left: 0;
+            opacity: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+        .gsi-material-button:disabled {
+            cursor: default;
+            background-color: #ffffff61;
+            border-color: #1f1f1f1f;
+        }
+        .gsi-material-button:disabled .gsi-material-button-contents,
+        .gsi-material-button:disabled .gsi-material-button-icon {
+            opacity: 38%;
+        }
+        .gsi-material-button:not(:disabled):active .gsi-material-button-state,
+        .gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+            background-color: #303030;
+            opacity: 12%;
+        }
+        .gsi-material-button:not(:disabled):hover {
+            box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.30), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+        }
+        .gsi-material-button:not(:disabled):hover .gsi-material-button-state {
+            background-color: #303030;
+            opacity: 8%;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
     <!-- Top Navigation Bar: โครงสร้าง 3 โซนแถวเดียว -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-            <a href="#top" class="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#top" id="brandHomeLink" class="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">
                 ระบบติดตามปิดงานทีมช่าง
             </a>
 
-            <nav aria-label="เมนูหลัก" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-                <a href="#import-section" class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">นำเข้าข้อมูล</a>
-                <a href="#team-summary-section" class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">สรุปรายทีมช่าง</a>
-                <a href="#workorder-table-section" class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">รายการติดตามงาน</a>
-                <a href="#aging-summary-section" class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">งานเกินกำหนด</a>
+            <nav aria-label="เมนูหลัก" class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+                <a href="#import-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">นำเข้าข้อมูล</a>
+                <a href="#team-summary-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">สรุปรายทีมช่าง</a>
+                <a href="#workorder-table-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">รายการติดตามงาน</a>
+                <a href="#aging-summary-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">งานเกินกำหนด</a>
             </nav>
 
-            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="สลับโหมดสว่างและโหมดมืด">
-                <button type="button" id="lightModeBtn"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer transition-colors whitespace-nowrap">
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="navSettingsBtn" aria-pressed="false"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 cursor-pointer transition-colors whitespace-nowrap">
                     <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4" />
-                        <path d="M12 2v2" /><path d="M12 20v2" />
-                        <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
-                        <path d="M2 12h2" /><path d="M20 12h2" />
-                        <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
                     </svg>
-                    <span>โหมดสว่าง</span>
+                    <span id="navSettingsBtnLabel">ตั้งค่า (Google Sheets)</span>
                 </button>
-                <button type="button" id="darkModeBtn"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:bg-slate-200 cursor-pointer transition-colors whitespace-nowrap">
-                    <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                    </svg>
-                    <span>โหมดมืด</span>
-                </button>
+
+                <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="สลับโหมดสว่างและโหมดมืด">
+                    <button type="button" id="lightModeBtn"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer transition-colors whitespace-nowrap">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" /><path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+                            <path d="M2 12h2" /><path d="M20 12h2" />
+                            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                        <span class="hidden sm:inline">โหมดสว่าง</span>
+                    </button>
+                    <button type="button" id="darkModeBtn"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:bg-slate-200 cursor-pointer transition-colors whitespace-nowrap">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                        <span class="hidden sm:inline">โหมดมืด</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
     <main id="top" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 flex-1">
+        <div id="workspaceView" class="space-y-6">
 
         <!-- ส่วนหัวหน้าเพจ + สถานะไฟล์แบบเรียบ -->
         <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -709,6 +810,224 @@
                 </table>
             </div>
         </section>
+        </div> <!-- /#workspaceView -->
+
+        <!-- ===== หน้าตั้งค่าฐานข้อมูล Google Sheets (ทีมรีแลค / ไม่รีแลค & หัวข้อ Title ทั้ง 22 หัวข้อ) ===== -->
+        <section id="settingsView" aria-label="หน้าตั้งค่าฐานข้อมูล Google Sheets" class="hidden space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900">
+                        ตั้งค่าฐานข้อมูลเงื่อนไข (Google Sheets)
+                    </h1>
+                    <p class="text-sm text-slate-600">
+                        เพิ่ม แก้ไข หรือลดรายชื่อทีมที่จัดเป็น <span class="font-semibold text-blue-700">ทีมรีแลค</span> / <span class="font-semibold text-slate-800">ไม่รีแลค</span> และหัวข้อ <span class="font-semibold text-slate-800">Title ที่กรองออก</span> โดยนำเงื่อนไขเดิมทั้งหมดมาเป็นค่าตั้งต้น
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" id="backToWorkspaceBtn"
+                            class="h-9 px-3.5 text-xs font-semibold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded-lg whitespace-nowrap cursor-pointer transition-colors">
+                        กลับหน้าแปลงใบงาน
+                    </button>
+                    <button type="button" id="restoreDefaultSettingsBtn"
+                            class="h-9 px-3.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 rounded-lg whitespace-nowrap cursor-pointer transition-colors">
+                        คืนค่าตั้งต้นเดิม (30 ทีม / 22 Title)
+                    </button>
+                </div>
+            </div>
+
+            <!-- การ์ดที่ 1: เชื่อมต่อฐานข้อมูล Google Sheets -->
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">การเชื่อมต่อฐานข้อมูล Google Sheets</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">สร้างไฟล์ Google Sheets ใหม่อัตโนมัติ หรือเชื่อมต่อชีตที่มีอยู่เพื่อบันทึก/โหลดรายชื่อทีมและ Title</p>
+                    </div>
+                    <div id="sheetsAuthBox" class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="googleSignInBtn" class="gsi-material-button">
+                            <div class="gsi-material-button-state"></div>
+                            <div class="gsi-material-button-content-wrapper">
+                                <div class="gsi-material-button-icon">
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
+                                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                                        <path fill="none" d="M0 0h48v48H0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="gsi-material-button-contents">Sign in with Google</span>
+                                <span style="display: none;">Sign in with Google</span>
+                            </div>
+                        </button>
+
+                        <div id="sheetsSignedInPanel" class="hidden flex flex-wrap items-center gap-2">
+                            <span id="sheetsUserLabel" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300"></span>
+                            <button type="button" id="googleSignOutBtn"
+                                    class="h-9 px-3 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+                                ออกจากระบบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+                        <input type="text" id="sheetsSpreadsheetInput"
+                               placeholder="วางลิงก์ Google Sheets (https://docs.google.com/spreadsheets/d/...) หรือ Spreadsheet ID"
+                               aria-label="ลิงก์หรือ Spreadsheet ID ของ Google Sheets"
+                               class="flex-1 min-w-[240px] h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white font-mono-tabular" />
+                        <button type="button" id="sheetsLoadBtn"
+                                class="h-9 px-3.5 text-xs font-semibold text-sky-900 bg-sky-50 border border-sky-200 hover:bg-sky-100 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            โหลดข้อมูลจากชีต
+                        </button>
+                        <button type="button" id="sheetsCreateBtn"
+                                class="h-9 px-3.5 text-xs font-semibold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            สร้าง Google Sheet ฐานข้อมูลอัตโนมัติ
+                        </button>
+                        <button type="button" id="sheetsSaveBtn"
+                                class="h-9 px-3.5 text-xs font-semibold text-emerald-900 bg-emerald-100 border border-emerald-300 hover:bg-emerald-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            บันทึกลง Google Sheets
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div id="sheetsStatusText" class="text-slate-600 font-medium">
+                            สถานะฐานข้อมูล: ใช้งานค่าตั้งต้นในเครื่อง (หากต้องการจัดเก็บบน Google Sheets กรุณา Sign in with Google แล้วกดสร้างหรือเชื่อมต่อชีต)
+                        </div>
+                        <a id="sheetsOpenLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="hidden text-xs font-semibold text-blue-600 hover:underline whitespace-nowrap">
+                            เปิดไฟล์ฐานข้อมูลใน Google Sheets ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดที่ 2: ตั้งค่าทีมรีแลค / ไม่รีแลค -->
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">รายชื่อทีมช่าง (กำหนดทีมรีแลค / ไม่รีแลค)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">เงื่อนไข <span class="font-semibold text-rose-700">ไม่รีแลค</span> จะมีผลก่อนเสมอ หากทีมใดถูกตั้งเป็นไม่รีแลค ระบบจะไม่จัดเข้ากลุ่มทีมรีแลค</p>
+                    </div>
+                    <span id="settingsTeamStats" class="text-xs font-semibold text-slate-700 font-mono-tabular"></span>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <!-- ฟอร์มเพิ่มทีมใหม่ -->
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+                        <input type="text" id="newTeamPatternInput"
+                               placeholder="พิมพ์ชื่อทีมหรือคำค้นหาทีม เช่น บจ.สมชาย หรือ Chiang Mai"
+                               aria-label="ชื่อทีมหรือคำค้นหาทีมใหม่"
+                               class="flex-1 min-w-[220px] h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+                        <select id="newTeamTypeSelect" aria-label="เลือกสถานะทีมรีแลคหรือไม่รีแลค"
+                                class="h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="relax_grouped">ทีมรีแลค (รวมกลุ่มเป็น "ทีมรีแลค")</option>
+                            <option value="relax_separate">ทีมรีแลค (แยกชื่อทีม + ป้ายทีมรีแลค)</option>
+                            <option value="non_relax">ไม่รีแลค (บังคับไม่เป็นทีมรีแลค)</option>
+                        </select>
+                        <input type="text" id="newTeamNoteInput" placeholder="หมายเหตุ (ไม่บังคับ)"
+                               aria-label="หมายเหตุสำหรับทีมใหม่"
+                               class="w-full sm:w-44 h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+                        <button type="button" id="addTeamRuleBtn"
+                                class="h-9 px-4 text-xs font-semibold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            + เพิ่มทีม
+                        </button>
+                    </div>
+
+                    <!-- ค้นหาและกรองรายการทีมในการตั้งค่า -->
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 pt-3 border-t border-slate-100">
+                        <input type="search" id="settingsTeamSearchInput" placeholder="ค้นหาทีมในการตั้งค่า..."
+                               aria-label="ค้นหารายชื่อทีมในการตั้งค่า"
+                               class="flex-1 min-w-[200px] h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                        <select id="settingsTeamTypeFilter" aria-label="กรองตามประเภททีม"
+                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">ทุกประเภท (รีแลค + ไม่รีแลค)</option>
+                            <option value="relax_grouped">ทีมรีแลค (รวมกลุ่ม)</option>
+                            <option value="relax_separate">ทีมรีแลค (แยกชื่อทีม)</option>
+                            <option value="non_relax">ไม่รีแลค</option>
+                        </select>
+                        <select id="settingsTeamStatusFilter" aria-label="กรองตามสถานะเปิดหรือปิดใช้งาน"
+                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">ทุกสถานะ</option>
+                            <option value="enabled">เปิดใช้งานเท่านั้น</option>
+                            <option value="disabled">ปิดใช้งานเท่านั้น</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto max-h-[380px] border border-slate-200 rounded-lg">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="px-3 py-2.5 text-center w-12 font-mono-tabular">#</th>
+                                    <th class="px-3 py-2.5">ชื่อทีม / คำค้นหา (Contract Team)</th>
+                                    <th class="px-3 py-2.5 w-60">สถานะทีม</th>
+                                    <th class="px-3 py-2.5 w-44">หมายเหตุ</th>
+                                    <th class="px-3 py-2.5 text-center w-28">เปิดใช้งาน</th>
+                                    <th class="px-3 py-2.5 text-right w-20">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settingsTeamTableBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดที่ 3: ตั้งค่าหัวข้อ Title ที่กรองออก (ค่าตั้งต้น 22 หัวข้อ) -->
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">หัวข้อ Title ที่กรองออกอัตโนมัติ (ค่าตั้งต้น 22 หัวข้อ)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">ใบงานที่มี Title ตรงกับข้อความที่เปิดใช้งานด้านล่างจะถูกคัดออกเมื่อนำเข้าไฟล์ หรือปรับใช้ทันทีกับไฟล์ที่เปิดอยู่</p>
+                    </div>
+                    <span id="settingsTitleStats" class="text-xs font-semibold text-slate-700 font-mono-tabular"></span>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <!-- ฟอร์มเพิ่ม Title ใหม่ -->
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+                        <input type="text" id="newTitlePatternInput"
+                               placeholder="พิมพ์หัวข้อ Title ที่ต้องการกรองออก เช่น FTTH - (ใช้เฉพาะ ...)"
+                               aria-label="หัวข้อ Title ใหม่ที่ต้องการกรองออก"
+                               class="flex-1 min-w-[240px] h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+                        <input type="text" id="newTitleNoteInput" placeholder="หมายเหตุ (ไม่บังคับ)"
+                               aria-label="หมายเหตุสำหรับหัวข้อ Title ใหม่"
+                               class="w-full sm:w-44 h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+                        <button type="button" id="addTitleRuleBtn"
+                                class="h-9 px-4 text-xs font-semibold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            + เพิ่มหัวข้อ Title
+                        </button>
+                    </div>
+
+                    <!-- ค้นหาและกรอง Title ในการตั้งค่า -->
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 pt-3 border-t border-slate-100">
+                        <input type="search" id="settingsTitleSearchInput" placeholder="ค้นหาหัวข้อ Title..."
+                               aria-label="ค้นหาหัวข้อ Title ในการตั้งค่า"
+                               class="flex-1 min-w-[200px] h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                        <select id="settingsTitleStatusFilter" aria-label="กรองตามสถานะหัวข้อ Title"
+                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">ทุกสถานะ</option>
+                            <option value="enabled">เปิดกรองออก</option>
+                            <option value="disabled">ปิดชั่วคราว</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto max-h-[420px] border border-slate-200 rounded-lg">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="px-3 py-2.5 text-center w-12 font-mono-tabular">#</th>
+                                    <th class="px-3 py-2.5">ข้อความ Title ที่ใช้กรองออก</th>
+                                    <th class="px-3 py-2.5 w-44">หมายเหตุ</th>
+                                    <th class="px-3 py-2.5 text-center w-28">เปิดใช้งาน</th>
+                                    <th class="px-3 py-2.5 text-right w-20">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settingsTitleTableBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
@@ -733,15 +1052,42 @@
         </div>
     </div>
 
+    <!-- หน้าต่างยืนยันก่อนเขียน/แก้ไขข้อมูลใน Google Sheets หรือคืนค่าตั้งต้น -->
+    <div id="sheetsConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="sheetsConfirmTitle">
+        <div class="bg-white border border-slate-200 rounded-xl max-w-lg w-full overflow-hidden shadow-lg">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <h3 id="sheetsConfirmTitle" class="text-base font-bold text-slate-900">ยืนยันการดำเนินการ</h3>
+            </div>
+            <div class="p-6 space-y-3 text-sm text-slate-700">
+                <p id="sheetsConfirmMessage" class="leading-relaxed"></p>
+                <div id="sheetsConfirmSummary" class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1"></div>
+            </div>
+            <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+                <button type="button" id="sheetsConfirmCancelBtn"
+                        class="h-9 px-4 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+                    ยกเลิก
+                </button>
+                <button type="button" id="sheetsConfirmOkBtn"
+                        class="h-9 px-4 text-xs font-semibold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded-lg cursor-pointer transition-colors">
+                    ยืนยันดำเนินการ
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- แจ้งเตือนสั้นๆ เมื่อคัดลอกข้อความสำเร็จ -->
     <div id="toastNotice" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-md">
         คัดลอกข้อความแล้ว
     </div>
 
+    <script type="module" src="/src/googleSheetsDb.ts"></script>
     <script>
         // ===== สถานะส่วนกลางของแอปพลิเคชัน =====
         let currentWorkbook = null;
         let currentFileName = "";
+        let originalImportedRows = [];
+        let lastImportSourceLabel = "";
+        let lastImportMetaLabel = "";
         let rawRows = [];
         let allTransformedJobs = [];
         let transformedJobs = [];
@@ -982,6 +1328,9 @@
         resetDataBtn.addEventListener("click", () => {
             currentWorkbook = null;
             currentFileName = "";
+            originalImportedRows = [];
+            lastImportSourceLabel = "";
+            lastImportMetaLabel = "";
             rawRows = [];
             allTransformedJobs = [];
             transformedJobs = [];
@@ -1278,8 +1627,8 @@
             return Number.isNaN(fallback.getTime()) ? null : fallback;
         }
 
-        // รายชื่อทีม/พื้นที่ที่รวมเป็น "ทีมรีแลค" เป็นทีมเดียว
-        const RELAX_TEAM_PATTERNS = [
+        // ค่าตั้งต้นทีมรีแลคแบบรวมกลุ่ม (28 รูปแบบ) และแบบแยกชื่อทีม (เตชัส, อัครวัสส์)
+        const DEFAULT_RELAX_GROUPED_PATTERNS = [
             "Phetchaburi",
             "Suphan Buri",
             "Stech Network Solution (Chachoengsao)",
@@ -1310,26 +1659,71 @@
             "Pakita (Chumphon)"
         ];
 
+        const DEFAULT_RELAX_SEPARATE_PATTERNS = [
+            "เตชัส",
+            "อัครวัสส์"
+        ];
+
+        function createDefaultTeamRules() {
+            const grouped = DEFAULT_RELAX_GROUPED_PATTERNS.map((pattern, idx) => ({
+                id: `default_team_grp_${idx + 1}`,
+                pattern,
+                teamType: "relax_grouped",
+                enabled: true,
+                note: "ค่าตั้งต้น (รวมกลุ่มทีมรีแลค)"
+            }));
+            const separate = DEFAULT_RELAX_SEPARATE_PATTERNS.map((pattern, idx) => ({
+                id: `default_team_sep_${idx + 1}`,
+                pattern,
+                teamType: "relax_separate",
+                enabled: true,
+                note: "ค่าตั้งต้น (ทีมรีแลค แยกชื่อทีม)"
+            }));
+            return [...grouped, ...separate];
+        }
+
         function compactTeamMatchText(str) {
             return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
         }
 
-        const RELAX_TEAM_COMPACT_KEYS = RELAX_TEAM_PATTERNS.map(compactTeamMatchText);
+        function matchesTeamRulePattern(rawTeam, pattern) {
+            const normRaw = normalizeMatchText(rawTeam);
+            const normPat = normalizeMatchText(pattern);
+            if (!normRaw || !normPat) return false;
+            if (normRaw.includes(normPat)) return true;
+            if (!/[\u0E00-\u0E7F]/.test(normPat)) {
+                const compactRaw = compactTeamMatchText(rawTeam);
+                const compactPat = compactTeamMatchText(pattern);
+                if (compactPat && compactRaw.includes(compactPat)) return true;
+            }
+            return false;
+        }
+
+        function classifyContractTeamWithRules(rawTeam, teamRules) {
+            if (!rawTeam) {
+                return { isRelaxTeam: false, isSeparateRelaxTeam: false };
+            }
+            const activeRules = (teamRules || []).filter((r) => r && r.enabled && String(r.pattern || "").trim() !== "");
+
+            // ตรวจสอบกฎ "ไม่รีแลค" ก่อนเสมอ เพื่อให้สามารถกำหนดข้อยกเว้นไม่เป็นทีมรีแลคได้อย่างแม่นยำ
+            if (activeRules.some((r) => r.teamType === "non_relax" && matchesTeamRulePattern(rawTeam, r.pattern))) {
+                return { isRelaxTeam: false, isSeparateRelaxTeam: false };
+            }
+            if (activeRules.some((r) => r.teamType === "relax_separate" && matchesTeamRulePattern(rawTeam, r.pattern))) {
+                return { isRelaxTeam: true, isSeparateRelaxTeam: true };
+            }
+            if (activeRules.some((r) => r.teamType === "relax_grouped" && matchesTeamRulePattern(rawTeam, r.pattern))) {
+                return { isRelaxTeam: true, isSeparateRelaxTeam: false };
+            }
+            return { isRelaxTeam: false, isSeparateRelaxTeam: false };
+        }
 
         function isSeparateRelaxContractTeam(rawTeam) {
-            if (!rawTeam) return false;
-            const rawStr = String(rawTeam);
-            return rawStr.includes("เตชัส") || rawStr.includes("อัครวัสส์");
+            return classifyContractTeamWithRules(rawTeam, activeTeamRules).isSeparateRelaxTeam;
         }
 
         function isRelaxContractTeam(rawTeam) {
-            if (!rawTeam) return false;
-            if (isSeparateRelaxContractTeam(rawTeam)) {
-                return true;
-            }
-            const compactRaw = compactTeamMatchText(rawTeam);
-            if (!compactRaw) return false;
-            return RELAX_TEAM_COMPACT_KEYS.some((key) => compactRaw.includes(key));
+            return classifyContractTeamWithRules(rawTeam, activeTeamRules).isRelaxTeam;
         }
 
         function shortenContractTeam(rawTeam) {
@@ -1528,8 +1922,8 @@
             transformedJobs = allTransformedJobs;
         }
 
-        // รายการข้อความ Title ที่ไม่ต้องนำมาแสดงในระบบทั้งหมด
-        const EXCLUDED_TITLE_PATTERNS = [
+        // ค่าตั้งต้นรายการข้อความ Title ที่ไม่ต้องนำมาแสดงในระบบ (22 หัวข้อ)
+        const DEFAULT_EXCLUDED_TITLE_PATTERNS = [
             "FTTH - (ใช้เฉพาะ OS Assigner) Support Activity Fault MEA",
             "FTTH - (ใช้เฉพาะทีมช่าง 3BB) เพื่อเข้าแก้ไขงานติดตั้ง/งานซ่อมไม่ได้มาตรฐาน",
             "FTTH - (ใช้เฉพาะ NOC Existing) Signal Quality Low",
@@ -1554,6 +1948,15 @@
             "FTTH - (ใช้เฉพาะ OS Assigner) Support เก็บสายหย่อน"
         ];
 
+        function createDefaultTitleRules() {
+            return DEFAULT_EXCLUDED_TITLE_PATTERNS.map((titlePattern, idx) => ({
+                id: `default_title_${idx + 1}`,
+                titlePattern,
+                enabled: true,
+                note: "ค่าตั้งต้น"
+            }));
+        }
+
         function normalizeMatchText(str) {
             return String(str || "")
                 .replace(/\u00A0/g, " ")
@@ -1562,12 +1965,79 @@
                 .toLowerCase();
         }
 
-        const EXCLUDED_TITLE_NORMALIZED = EXCLUDED_TITLE_PATTERNS.map(normalizeMatchText);
+        const SETTINGS_STORAGE_KEY = "workorder_settings_rules_v1";
+        let activeTeamRules = createDefaultTeamRules();
+        let activeTitleRules = createDefaultTitleRules();
+        let activeExcludedTitleNormalized = [];
+        let settingsSpreadsheetId = "";
+        let settingsSpreadsheetTitle = "";
+        let settingsSpreadsheetUrl = "";
+        let hasUnsavedSheetChanges = false;
+        let lastSheetSyncedAt = "";
+
+        function rebuildTitleMatcherCache() {
+            activeExcludedTitleNormalized = (activeTitleRules || [])
+                .filter((r) => r && r.enabled && String(r.titlePattern || "").trim() !== "")
+                .map((r) => normalizeMatchText(r.titlePattern))
+                .filter(Boolean);
+        }
+
+        function saveSettingsToLocalCache() {
+            try {
+                localStorage.setItem(
+                    SETTINGS_STORAGE_KEY,
+                    JSON.stringify({
+                        teamRules: activeTeamRules,
+                        titleRules: activeTitleRules,
+                        spreadsheetId: settingsSpreadsheetId,
+                        spreadsheetTitle: settingsSpreadsheetTitle,
+                        spreadsheetUrl: settingsSpreadsheetUrl,
+                        hasUnsavedSheetChanges,
+                        lastSheetSyncedAt
+                    })
+                );
+            } catch (e) {}
+        }
+
+        function loadSettingsFromLocalCache() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+                if (!raw) {
+                    rebuildTitleMatcherCache();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.teamRules) && parsed.teamRules.length > 0) {
+                    activeTeamRules = parsed.teamRules.map((r, idx) => ({
+                        id: String(r.id || `team_${idx + 1}`),
+                        pattern: String(r.pattern || "").trim(),
+                        teamType: ["relax_grouped", "relax_separate", "non_relax"].includes(r.teamType) ? r.teamType : "relax_grouped",
+                        enabled: r.enabled !== false,
+                        note: String(r.note || "").trim()
+                    })).filter((r) => r.pattern !== "");
+                }
+                if (Array.isArray(parsed.titleRules) && parsed.titleRules.length > 0) {
+                    activeTitleRules = parsed.titleRules.map((r, idx) => ({
+                        id: String(r.id || `title_${idx + 1}`),
+                        titlePattern: String(r.titlePattern || "").trim(),
+                        enabled: r.enabled !== false,
+                        note: String(r.note || "").trim()
+                    })).filter((r) => r.titlePattern !== "");
+                }
+                if (typeof parsed.spreadsheetId === "string") settingsSpreadsheetId = parsed.spreadsheetId;
+                if (typeof parsed.spreadsheetTitle === "string") settingsSpreadsheetTitle = parsed.spreadsheetTitle;
+                if (typeof parsed.spreadsheetUrl === "string") settingsSpreadsheetUrl = parsed.spreadsheetUrl;
+                if (typeof parsed.hasUnsavedSheetChanges === "boolean") hasUnsavedSheetChanges = parsed.hasUnsavedSheetChanges;
+                if (typeof parsed.lastSheetSyncedAt === "string") lastSheetSyncedAt = parsed.lastSheetSyncedAt;
+            } catch (e) {}
+            rebuildTitleMatcherCache();
+        }
+        loadSettingsFromLocalCache();
 
         function isExcludedTitleText(title) {
             const norm = normalizeMatchText(title);
             if (!norm) return false;
-            return EXCLUDED_TITLE_NORMALIZED.some((pat) => norm.includes(pat));
+            return activeExcludedTitleNormalized.some((pat) => norm.includes(pat));
         }
 
         function isExcludedTitleRow(row) {
@@ -1575,31 +2045,43 @@
             return isExcludedTitleText(title);
         }
 
-        function applyParsedRows(rows, sourceLabel, metaLabel) {
-            const filteredRows = rows.filter((row) => !isExcludedTitleRow(row));
-            const excludedTitleCount = rows.length - filteredRows.length;
+        function reapplySettingsToImportedData({ resetFilters = false } = {}) {
+            rebuildTitleMatcherCache();
+            if (originalImportedRows.length === 0) return;
+
+            const filteredRows = originalImportedRows.filter((row) => !isExcludedTitleRow(row));
+            const excludedTitleCount = originalImportedRows.length - filteredRows.length;
 
             rawRows = filteredRows;
-            selectedTeamKey = "";
-            activeAgingDays = 30;
-            teamSummaryLosOnly = false;
-            tableLosOnly = false;
-            currentTablePage = 1;
-            updateLosFilterButtonsUI();
-            teamSummarySearchInput.value = "";
-            teamSummaryRegionFilter.value = "";
-            agingSummarySearchInput.value = "";
-            agingSummaryRegionFilter.value = "";
-            agingSummaryFilterSelect.value = "";
+            if (resetFilters) {
+                selectedTeamKey = "";
+                activeAgingDays = 30;
+                teamSummaryLosOnly = false;
+                tableLosOnly = false;
+                currentTablePage = 1;
+                updateLosFilterButtonsUI();
+                teamSummarySearchInput.value = "";
+                teamSummaryRegionFilter.value = "";
+                agingSummarySearchInput.value = "";
+                agingSummaryRegionFilter.value = "";
+                agingSummaryFilterSelect.value = "";
+                activeBucket = "followup";
+            }
+
             transformAllRows();
             populateFilterOptions();
+
+            if (selectedTeamKey && !transformedJobs.some((j) => j.contractTeamGroup === selectedTeamKey)) {
+                selectedTeamKey = "";
+                teamSummaryFilterSelect.value = "";
+            }
 
             const excludedNote = excludedTitleCount > 0
                 ? ` · คัดงานตามเงื่อนไข Title ออก ${excludedTitleCount.toLocaleString("th-TH")} แถว (คงเหลือ ${filteredRows.length.toLocaleString("th-TH")} แถว)`
                 : "";
 
-            statusBadge.textContent = `โหลดสำเร็จ: ${sourceLabel}`;
-            fileMetaText.textContent = `แหล่งข้อมูล: ${sourceLabel} · ${metaLabel}${excludedNote} · แปลงสถานะเรียบร้อย`;
+            statusBadge.textContent = `โหลดสำเร็จ: ${lastImportSourceLabel}`;
+            fileMetaText.textContent = `แหล่งข้อมูล: ${lastImportSourceLabel} · ${lastImportMetaLabel}${excludedNote} · แปลงสถานะเรียบร้อย`;
 
             kpiSection.classList.remove("hidden");
             kpiSection.classList.add("grid");
@@ -1609,8 +2091,14 @@
             actionToolbar.classList.add("flex");
             resetDataBtn.classList.remove("hidden");
 
-            activeBucket = "followup";
             updateAllViews();
+        }
+
+        function applyParsedRows(rows, sourceLabel, metaLabel) {
+            originalImportedRows = rows;
+            lastImportSourceLabel = sourceLabel;
+            lastImportMetaLabel = metaLabel;
+            reapplySettingsToImportedData({ resetFilters: true });
         }
 
         function populateFilterOptions() {
@@ -3151,6 +3639,710 @@
                 : "";
             showToast(`ส่งออก Excel ${uniqueJobs.length.toLocaleString("th-TH")} รายการเรียบร้อยแล้ว${note}`);
         });
+
+        // ===== หน้าตั้งค่า & เชื่อมต่อฐานข้อมูล Google Sheets =====
+        const workspaceView = document.getElementById("workspaceView");
+        const settingsView = document.getElementById("settingsView");
+        const navSettingsBtn = document.getElementById("navSettingsBtn");
+        const navSettingsBtnLabel = document.getElementById("navSettingsBtnLabel");
+        const brandHomeLink = document.getElementById("brandHomeLink");
+        const backToWorkspaceBtn = document.getElementById("backToWorkspaceBtn");
+        const restoreDefaultSettingsBtn = document.getElementById("restoreDefaultSettingsBtn");
+
+        const googleSignInBtn = document.getElementById("googleSignInBtn");
+        const googleSignOutBtn = document.getElementById("googleSignOutBtn");
+        const sheetsSignedInPanel = document.getElementById("sheetsSignedInPanel");
+        const sheetsUserLabel = document.getElementById("sheetsUserLabel");
+        const sheetsSpreadsheetInput = document.getElementById("sheetsSpreadsheetInput");
+        const sheetsLoadBtn = document.getElementById("sheetsLoadBtn");
+        const sheetsCreateBtn = document.getElementById("sheetsCreateBtn");
+        const sheetsSaveBtn = document.getElementById("sheetsSaveBtn");
+        const sheetsStatusText = document.getElementById("sheetsStatusText");
+        const sheetsOpenLink = document.getElementById("sheetsOpenLink");
+
+        const settingsTeamStats = document.getElementById("settingsTeamStats");
+        const newTeamPatternInput = document.getElementById("newTeamPatternInput");
+        const newTeamTypeSelect = document.getElementById("newTeamTypeSelect");
+        const newTeamNoteInput = document.getElementById("newTeamNoteInput");
+        const addTeamRuleBtn = document.getElementById("addTeamRuleBtn");
+        const settingsTeamSearchInput = document.getElementById("settingsTeamSearchInput");
+        const settingsTeamTypeFilter = document.getElementById("settingsTeamTypeFilter");
+        const settingsTeamStatusFilter = document.getElementById("settingsTeamStatusFilter");
+        const settingsTeamTableBody = document.getElementById("settingsTeamTableBody");
+
+        const settingsTitleStats = document.getElementById("settingsTitleStats");
+        const newTitlePatternInput = document.getElementById("newTitlePatternInput");
+        const newTitleNoteInput = document.getElementById("newTitleNoteInput");
+        const addTitleRuleBtn = document.getElementById("addTitleRuleBtn");
+        const settingsTitleSearchInput = document.getElementById("settingsTitleSearchInput");
+        const settingsTitleStatusFilter = document.getElementById("settingsTitleStatusFilter");
+        const settingsTitleTableBody = document.getElementById("settingsTitleTableBody");
+
+        const sheetsConfirmModal = document.getElementById("sheetsConfirmModal");
+        const sheetsConfirmTitle = document.getElementById("sheetsConfirmTitle");
+        const sheetsConfirmMessage = document.getElementById("sheetsConfirmMessage");
+        const sheetsConfirmSummary = document.getElementById("sheetsConfirmSummary");
+        const sheetsConfirmCancelBtn = document.getElementById("sheetsConfirmCancelBtn");
+        const sheetsConfirmOkBtn = document.getElementById("sheetsConfirmOkBtn");
+
+        let currentPageView = "workspace";
+        let currentGoogleAuth = { user: null, hasToken: false };
+        let pendingConfirmAction = null;
+
+        function switchPageView(view) {
+            currentPageView = view === "settings" ? "settings" : "workspace";
+            const isSettings = currentPageView === "settings";
+            workspaceView.classList.toggle("hidden", isSettings);
+            settingsView.classList.toggle("hidden", !isSettings);
+            navSettingsBtn.setAttribute("aria-pressed", isSettings ? "true" : "false");
+            navSettingsBtn.className = isSettings
+                ? "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-100 text-blue-900 border border-blue-300 cursor-pointer transition-colors whitespace-nowrap"
+                : "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 cursor-pointer transition-colors whitespace-nowrap";
+            navSettingsBtnLabel.textContent = isSettings ? "กลับหน้าแปลงใบงาน" : "ตั้งค่า (Google Sheets)";
+            if (isSettings) {
+                renderSettingsView();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        navSettingsBtn.addEventListener("click", () => {
+            switchPageView(currentPageView === "settings" ? "workspace" : "settings");
+        });
+        backToWorkspaceBtn.addEventListener("click", () => switchPageView("workspace"));
+        brandHomeLink.addEventListener("click", (e) => {
+            if (currentPageView === "settings") {
+                e.preventDefault();
+                switchPageView("workspace");
+            }
+        });
+        document.querySelectorAll(".workspace-nav-link").forEach((link) => {
+            link.addEventListener("click", () => {
+                if (currentPageView === "settings") {
+                    switchPageView("workspace");
+                }
+            });
+        });
+
+        function openSheetsConfirmDialog({ title, message, summaryLines, confirmText, onConfirm }) {
+            sheetsConfirmTitle.textContent = title;
+            sheetsConfirmMessage.textContent = message;
+            sheetsConfirmSummary.replaceChildren();
+            (summaryLines || []).forEach((line) => {
+                const div = document.createElement("div");
+                div.textContent = line;
+                sheetsConfirmSummary.appendChild(div);
+            });
+            sheetsConfirmOkBtn.textContent = confirmText || "ยืนยันดำเนินการ";
+            pendingConfirmAction = onConfirm;
+            sheetsConfirmModal.classList.remove("hidden");
+        }
+
+        function closeSheetsConfirmDialog() {
+            sheetsConfirmModal.classList.add("hidden");
+            pendingConfirmAction = null;
+        }
+
+        sheetsConfirmCancelBtn.addEventListener("click", closeSheetsConfirmDialog);
+        sheetsConfirmModal.addEventListener("click", (e) => {
+            if (e.target === sheetsConfirmModal) closeSheetsConfirmDialog();
+        });
+        sheetsConfirmOkBtn.addEventListener("click", async () => {
+            const fn = pendingConfirmAction;
+            closeSheetsConfirmDialog();
+            if (typeof fn === "function") {
+                await fn();
+            }
+        });
+
+        function updateSheetsConnectionUI() {
+            if (settingsSpreadsheetId && !sheetsSpreadsheetInput.value.trim()) {
+                sheetsSpreadsheetInput.value = settingsSpreadsheetId;
+            }
+
+            if (currentGoogleAuth.user && currentGoogleAuth.hasToken) {
+                googleSignInBtn.classList.add("hidden");
+                sheetsSignedInPanel.classList.remove("hidden");
+                sheetsUserLabel.textContent = `${currentGoogleAuth.user.displayName}${currentGoogleAuth.user.email ? ` (${currentGoogleAuth.user.email})` : ""}`;
+            } else {
+                googleSignInBtn.classList.remove("hidden");
+                sheetsSignedInPanel.classList.add("hidden");
+                sheetsUserLabel.textContent = "";
+            }
+
+            if (settingsSpreadsheetUrl && settingsSpreadsheetId) {
+                sheetsOpenLink.href = settingsSpreadsheetUrl;
+                sheetsOpenLink.classList.remove("hidden");
+            } else {
+                sheetsOpenLink.classList.add("hidden");
+            }
+
+            if (!settingsSpreadsheetId) {
+                sheetsStatusText.textContent = currentGoogleAuth.user && !currentGoogleAuth.hasToken
+                    ? "พบการเข้าสู่ระบบเดิม กรุณากด Sign in with Google เพื่อรับสิทธิ์เชื่อมต่อ Google Sheets สำหรับเซสชันนี้"
+                    : "สถานะฐานข้อมูล: ใช้งานค่าตั้งต้นในเครื่อง (กดสร้าง Google Sheet ฐานข้อมูลอัตโนมัติ หรือวางลิงก์ชีตที่มีอยู่)";
+                sheetsStatusText.className = "text-xs font-medium text-slate-600";
+            } else if (hasUnsavedSheetChanges) {
+                sheetsStatusText.textContent = `เชื่อมต่อกับชีต "${settingsSpreadsheetTitle || settingsSpreadsheetId}" แล้ว · มีการแก้ไขที่ยังไม่บันทึกลง Google Sheets`;
+                sheetsStatusText.className = "text-xs font-semibold text-amber-700";
+            } else {
+                const syncTimeText = lastSheetSyncedAt ? ` (อัปเดตล่าสุด ${lastSheetSyncedAt})` : "";
+                sheetsStatusText.textContent = `ซิงค์กับ Google Sheets "${settingsSpreadsheetTitle || settingsSpreadsheetId}" เรียบร้อยแล้ว${syncTimeText}`;
+                sheetsStatusText.className = "text-xs font-semibold text-emerald-700";
+            }
+        }
+
+        function markSettingsMutated() {
+            hasUnsavedSheetChanges = true;
+            saveSettingsToLocalCache();
+            reapplySettingsToImportedData({ resetFilters: false });
+            renderSettingsView();
+        }
+
+        function renderSettingsTeamTable() {
+            const searchKw = settingsTeamSearchInput.value.trim().toLowerCase();
+            const typeFilter = settingsTeamTypeFilter.value;
+            const statusFilter = settingsTeamStatusFilter.value;
+
+            const groupedCount = activeTeamRules.filter((r) => r.enabled && r.teamType === "relax_grouped").length;
+            const separateCount = activeTeamRules.filter((r) => r.enabled && r.teamType === "relax_separate").length;
+            const nonRelaxCount = activeTeamRules.filter((r) => r.enabled && r.teamType === "non_relax").length;
+            settingsTeamStats.textContent = `ทั้งหมด ${activeTeamRules.length} รายการ · รีแลค(รวมกลุ่ม) ${groupedCount} · รีแลค(แยกชื่อ) ${separateCount} · ไม่รีแลค ${nonRelaxCount}`;
+
+            const filtered = activeTeamRules.filter((rule) => {
+                if (typeFilter && rule.teamType !== typeFilter) return false;
+                if (statusFilter === "enabled" && !rule.enabled) return false;
+                if (statusFilter === "disabled" && rule.enabled) return false;
+                if (searchKw) {
+                    const hay = `${rule.pattern} ${rule.note}`.toLowerCase();
+                    if (!hay.includes(searchKw)) return false;
+                }
+                return true;
+            });
+
+            settingsTeamTableBody.replaceChildren();
+            if (filtered.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 6;
+                td.className = "text-center py-8 text-slate-500";
+                td.textContent = "ไม่พบรายชื่อทีมตามเงื่อนไขที่ค้นหา";
+                tr.appendChild(td);
+                settingsTeamTableBody.appendChild(tr);
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach((rule, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = rule.enabled ? "hover:bg-slate-50 transition-colors" : "bg-slate-50/50 opacity-70";
+
+                const tdIdx = document.createElement("td");
+                tdIdx.className = "px-3 py-2 text-center text-slate-400 font-mono-tabular";
+                tdIdx.textContent = String(idx + 1);
+                tr.appendChild(tdIdx);
+
+                const tdPat = document.createElement("td");
+                tdPat.className = "px-3 py-2";
+                const patInput = document.createElement("input");
+                patInput.type = "text";
+                patInput.value = rule.pattern;
+                patInput.className = "w-full h-8 px-2.5 text-xs bg-white border border-slate-200 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600";
+                patInput.addEventListener("change", () => {
+                    const nextVal = patInput.value.trim();
+                    if (!nextVal) {
+                        patInput.value = rule.pattern;
+                        showToast("กรุณาระบุชื่อทีมหรือคำค้นหา");
+                        return;
+                    }
+                    rule.pattern = nextVal;
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdPat.appendChild(patInput);
+                tr.appendChild(tdPat);
+
+                const tdType = document.createElement("td");
+                tdType.className = "px-3 py-2";
+                const typeSel = document.createElement("select");
+                typeSel.className = rule.teamType === "non_relax"
+                    ? "w-full h-8 px-2 text-xs font-semibold rounded-md bg-rose-50 text-rose-900 border border-rose-200 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    : (rule.teamType === "relax_separate"
+                        ? "w-full h-8 px-2 text-xs font-semibold rounded-md bg-amber-50 text-amber-900 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        : "w-full h-8 px-2 text-xs font-semibold rounded-md bg-blue-50 text-blue-900 border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-600");
+                [
+                    ["relax_grouped", "ทีมรีแลค (รวมกลุ่ม)"],
+                    ["relax_separate", "ทีมรีแลค (แยกชื่อทีม)"],
+                    ["non_relax", "ไม่รีแลค"]
+                ].forEach(([val, label]) => {
+                    const opt = document.createElement("option");
+                    opt.value = val;
+                    opt.textContent = label;
+                    typeSel.appendChild(opt);
+                });
+                typeSel.value = rule.teamType;
+                typeSel.addEventListener("change", () => {
+                    rule.teamType = typeSel.value;
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdType.appendChild(typeSel);
+                tr.appendChild(tdType);
+
+                const tdNote = document.createElement("td");
+                tdNote.className = "px-3 py-2";
+                const noteInput = document.createElement("input");
+                noteInput.type = "text";
+                noteInput.value = rule.note || "";
+                noteInput.placeholder = "-";
+                noteInput.className = "w-full h-8 px-2 text-xs bg-white border border-slate-200 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600";
+                noteInput.addEventListener("change", () => {
+                    rule.note = noteInput.value.trim();
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdNote.appendChild(noteInput);
+                tr.appendChild(tdNote);
+
+                const tdToggle = document.createElement("td");
+                tdToggle.className = "px-3 py-2 text-center";
+                const toggleBtn = document.createElement("button");
+                toggleBtn.type = "button";
+                toggleBtn.textContent = rule.enabled ? "เปิดใช้งาน" : "ปิดใช้งาน";
+                toggleBtn.className = rule.enabled
+                    ? "h-7 px-2.5 text-xs font-semibold rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 cursor-pointer transition-colors"
+                    : "h-7 px-2.5 text-xs font-medium rounded-md bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 cursor-pointer transition-colors";
+                toggleBtn.addEventListener("click", () => {
+                    rule.enabled = !rule.enabled;
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdToggle.appendChild(toggleBtn);
+                tr.appendChild(tdToggle);
+
+                const tdDel = document.createElement("td");
+                tdDel.className = "px-3 py-2 text-right";
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.textContent = "ลบ";
+                delBtn.className = "h-7 px-2.5 text-xs font-semibold rounded-md bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 cursor-pointer transition-colors";
+                delBtn.addEventListener("click", () => {
+                    activeTeamRules = activeTeamRules.filter((item) => item.id !== rule.id);
+                    markSettingsMutated();
+                    showToast(`ลบเงื่อนไขทีม "${rule.pattern}" แล้ว`);
+                });
+                tdDel.appendChild(delBtn);
+                tr.appendChild(tdDel);
+
+                frag.appendChild(tr);
+            });
+            settingsTeamTableBody.appendChild(frag);
+        }
+
+        function renderSettingsTitleTable() {
+            const searchKw = settingsTitleSearchInput.value.trim().toLowerCase();
+            const statusFilter = settingsTitleStatusFilter.value;
+
+            const enabledCount = activeTitleRules.filter((r) => r.enabled).length;
+            settingsTitleStats.textContent = `เปิดกรองออก ${enabledCount} / ทั้งหมด ${activeTitleRules.length} หัวข้อ`;
+
+            const filtered = activeTitleRules.filter((rule) => {
+                if (statusFilter === "enabled" && !rule.enabled) return false;
+                if (statusFilter === "disabled" && rule.enabled) return false;
+                if (searchKw) {
+                    const hay = `${rule.titlePattern} ${rule.note}`.toLowerCase();
+                    if (!hay.includes(searchKw)) return false;
+                }
+                return true;
+            });
+
+            settingsTitleTableBody.replaceChildren();
+            if (filtered.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 5;
+                td.className = "text-center py-8 text-slate-500";
+                td.textContent = "ไม่พบหัวข้อ Title ตามเงื่อนไขที่ค้นหา";
+                tr.appendChild(td);
+                settingsTitleTableBody.appendChild(tr);
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach((rule, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = rule.enabled ? "hover:bg-slate-50 transition-colors" : "bg-slate-50/50 opacity-70";
+
+                const tdIdx = document.createElement("td");
+                tdIdx.className = "px-3 py-2 text-center text-slate-400 font-mono-tabular";
+                tdIdx.textContent = String(idx + 1);
+                tr.appendChild(tdIdx);
+
+                const tdTitle = document.createElement("td");
+                tdTitle.className = "px-3 py-2";
+                const titleInput = document.createElement("input");
+                titleInput.type = "text";
+                titleInput.value = rule.titlePattern;
+                titleInput.className = "w-full h-8 px-2.5 text-xs bg-white border border-slate-200 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600";
+                titleInput.addEventListener("change", () => {
+                    const nextVal = titleInput.value.trim();
+                    if (!nextVal) {
+                        titleInput.value = rule.titlePattern;
+                        showToast("กรุณาระบุข้อความ Title");
+                        return;
+                    }
+                    rule.titlePattern = nextVal;
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdTitle.appendChild(titleInput);
+                tr.appendChild(tdTitle);
+
+                const tdNote = document.createElement("td");
+                tdNote.className = "px-3 py-2";
+                const noteInput = document.createElement("input");
+                noteInput.type = "text";
+                noteInput.value = rule.note || "";
+                noteInput.placeholder = "-";
+                noteInput.className = "w-full h-8 px-2 text-xs bg-white border border-slate-200 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600";
+                noteInput.addEventListener("change", () => {
+                    rule.note = noteInput.value.trim();
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdNote.appendChild(noteInput);
+                tr.appendChild(tdNote);
+
+                const tdToggle = document.createElement("td");
+                tdToggle.className = "px-3 py-2 text-center";
+                const toggleBtn = document.createElement("button");
+                toggleBtn.type = "button";
+                toggleBtn.textContent = rule.enabled ? "เปิดกรองออก" : "ปิดชั่วคราว";
+                toggleBtn.className = rule.enabled
+                    ? "h-7 px-2.5 text-xs font-semibold rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 cursor-pointer transition-colors"
+                    : "h-7 px-2.5 text-xs font-medium rounded-md bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 cursor-pointer transition-colors";
+                toggleBtn.addEventListener("click", () => {
+                    rule.enabled = !rule.enabled;
+                    rule.updatedAt = new Date().toISOString();
+                    markSettingsMutated();
+                });
+                tdToggle.appendChild(toggleBtn);
+                tr.appendChild(tdToggle);
+
+                const tdDel = document.createElement("td");
+                tdDel.className = "px-3 py-2 text-right";
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.textContent = "ลบ";
+                delBtn.className = "h-7 px-2.5 text-xs font-semibold rounded-md bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 cursor-pointer transition-colors";
+                delBtn.addEventListener("click", () => {
+                    activeTitleRules = activeTitleRules.filter((item) => item.id !== rule.id);
+                    markSettingsMutated();
+                    showToast("ลบหัวข้อ Title แล้ว");
+                });
+                tdDel.appendChild(delBtn);
+                tr.appendChild(tdDel);
+
+                frag.appendChild(tr);
+            });
+            settingsTitleTableBody.appendChild(frag);
+        }
+
+        function renderSettingsView() {
+            updateSheetsConnectionUI();
+            renderSettingsTeamTable();
+            renderSettingsTitleTable();
+        }
+
+        addTeamRuleBtn.addEventListener("click", () => {
+            const pattern = newTeamPatternInput.value.trim();
+            if (!pattern) {
+                showToast("กรุณากรอกชื่อทีมหรือคำค้นหาทีม");
+                newTeamPatternInput.focus();
+                return;
+            }
+            const teamType = newTeamTypeSelect.value;
+            const note = newTeamNoteInput.value.trim();
+            activeTeamRules.unshift({
+                id: `custom_team_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                pattern,
+                teamType,
+                enabled: true,
+                note,
+                updatedAt: new Date().toISOString()
+            });
+            newTeamPatternInput.value = "";
+            newTeamNoteInput.value = "";
+            markSettingsMutated();
+            showToast(`เพิ่มทีม "${pattern}" เรียบร้อยแล้ว`);
+        });
+
+        addTitleRuleBtn.addEventListener("click", () => {
+            const titlePattern = newTitlePatternInput.value.trim();
+            if (!titlePattern) {
+                showToast("กรุณากรอกข้อความ Title ที่ต้องการกรองออก");
+                newTitlePatternInput.focus();
+                return;
+            }
+            const note = newTitleNoteInput.value.trim();
+            activeTitleRules.unshift({
+                id: `custom_title_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                titlePattern,
+                enabled: true,
+                note,
+                updatedAt: new Date().toISOString()
+            });
+            newTitlePatternInput.value = "";
+            newTitleNoteInput.value = "";
+            markSettingsMutated();
+            showToast("เพิ่มหัวข้อ Title ที่กรองออกเรียบร้อยแล้ว");
+        });
+
+        [settingsTeamSearchInput, settingsTeamTypeFilter, settingsTeamStatusFilter].forEach((el) => {
+            el.addEventListener("input", renderSettingsTeamTable);
+            el.addEventListener("change", renderSettingsTeamTable);
+        });
+
+        [settingsTitleSearchInput, settingsTitleStatusFilter].forEach((el) => {
+            el.addEventListener("input", renderSettingsTitleTable);
+            el.addEventListener("change", renderSettingsTitleTable);
+        });
+
+        restoreDefaultSettingsBtn.addEventListener("click", () => {
+            openSheetsConfirmDialog({
+                title: "ยืนยันการคืนค่าตั้งต้นเดิม",
+                message: "ต้องการรีเซ็ตรายชื่อทีมรีแลค/ไม่รีแลค และหัวข้อ Title ที่กรองออกทั้ง 22 หัวข้อกลับเป็นค่าตั้งต้นเดิมของระบบใช่หรือไม่?",
+                summaryLines: [
+                    `• ทีมตั้งต้น: ${DEFAULT_RELAX_GROUPED_PATTERNS.length} ทีมรวมกลุ่ม + ${DEFAULT_RELAX_SEPARATE_PATTERNS.length} ทีมแยกชื่อ`,
+                    `• หัวข้อ Title ที่กรองออก: ${DEFAULT_EXCLUDED_TITLE_PATTERNS.length} หัวข้อ`,
+                    settingsSpreadsheetId ? "• หากเชื่อมต่อ Google Sheets อยู่ กรุณากด 'บันทึกลง Google Sheets' เพื่ออัปเดตลงชีตด้วย" : "• อัปเดตเฉพาะการตั้งค่าในเครื่อง"
+                ],
+                confirmText: "ยืนยันคืนค่าตั้งต้น",
+                onConfirm: () => {
+                    activeTeamRules = createDefaultTeamRules();
+                    activeTitleRules = createDefaultTitleRules();
+                    hasUnsavedSheetChanges = Boolean(settingsSpreadsheetId);
+                    saveSettingsToLocalCache();
+                    reapplySettingsToImportedData({ resetFilters: false });
+                    renderSettingsView();
+                    showToast("คืนค่าตั้งต้นเดิมทั้งหมดเรียบร้อยแล้ว");
+                }
+            });
+        });
+
+        function ensureGoogleBridgeAndToken() {
+            const db = window.GoogleSheetsSettingsDb;
+            if (!db) {
+                showToast("กำลังโหลดระบบเชื่อมต่อ Google Sheets กรุณาลองอีกครั้ง");
+                return null;
+            }
+            if (!db.getInMemoryAccessToken()) {
+                showToast("กรุณากด Sign in with Google เพื่อรับสิทธิ์เชื่อมต่อ Google Sheets ก่อน");
+                return null;
+            }
+            return db;
+        }
+
+        function formatNowTimeLabel() {
+            return new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+        }
+
+        googleSignInBtn.addEventListener("click", async () => {
+            const db = window.GoogleSheetsSettingsDb;
+            if (!db) return;
+            try {
+                const snapshot = await db.signInWithGoogleSheets();
+                currentGoogleAuth = snapshot;
+                updateSheetsConnectionUI();
+                showToast("เข้าสู่ระบบและเชื่อมต่อสิทธิ์ Google Sheets เรียบร้อยแล้ว");
+            } catch (err) {
+                showToast(err?.message || "ไม่สามารถเข้าสู่ระบบ Google ได้");
+            }
+        });
+
+        googleSignOutBtn.addEventListener("click", async () => {
+            const db = window.GoogleSheetsSettingsDb;
+            if (!db) return;
+            await db.signOutGoogleSheets();
+            currentGoogleAuth = { user: null, hasToken: false };
+            updateSheetsConnectionUI();
+            showToast("ออกจากระบบ Google แล้ว");
+        });
+
+        sheetsCreateBtn.addEventListener("click", () => {
+            const db = ensureGoogleBridgeAndToken();
+            if (!db) return;
+
+            openSheetsConfirmDialog({
+                title: "สร้างฐานข้อมูล Google Sheets ใหม่",
+                message: "ระบบจะสร้างไฟล์ Google Sheets ใหม่ในบัญชี Google ของคุณ พร้อมแท็บ 'Teams' และ 'ExcludedTitles' และเขียนข้อมูลตั้งค่าปัจจุบันทั้งหมดลงไป",
+                summaryLines: [
+                    `• ชื่อไฟล์: ระบบติดตามปิดงาน - ฐานข้อมูลตั้งค่า`,
+                    `• แท็บ Teams: ${activeTeamRules.length} รายการ`,
+                    `• แท็บ ExcludedTitles: ${activeTitleRules.length} หัวข้อ`
+                ],
+                confirmText: "ยืนยันสร้าง Google Sheets",
+                onConfirm: async () => {
+                    try {
+                        sheetsCreateBtn.disabled = true;
+                        const created = await db.createSettingsSpreadsheet({
+                            teamRules: activeTeamRules,
+                            titleRules: activeTitleRules
+                        });
+                        settingsSpreadsheetId = created.spreadsheetId;
+                        settingsSpreadsheetTitle = created.spreadsheetTitle;
+                        settingsSpreadsheetUrl = created.spreadsheetUrl;
+                        sheetsSpreadsheetInput.value = created.spreadsheetId;
+                        hasUnsavedSheetChanges = false;
+                        lastSheetSyncedAt = formatNowTimeLabel();
+                        saveSettingsToLocalCache();
+                        updateSheetsConnectionUI();
+                        showToast("สร้างฐานข้อมูล Google Sheets และบันทึกค่าตั้งต้นเรียบร้อยแล้ว");
+                    } catch (err) {
+                        if (err?.code === "TOKEN_EXPIRED" || err?.code === "NO_TOKEN") {
+                            currentGoogleAuth = { ...currentGoogleAuth, hasToken: false };
+                            updateSheetsConnectionUI();
+                        }
+                        showToast(err?.message || "สร้าง Google Sheets ไม่สำเร็จ");
+                    } finally {
+                        sheetsCreateBtn.disabled = false;
+                    }
+                }
+            });
+        });
+
+        sheetsLoadBtn.addEventListener("click", async () => {
+            const db = ensureGoogleBridgeAndToken();
+            if (!db) return;
+
+            const rawInput = sheetsSpreadsheetInput.value.trim() || settingsSpreadsheetId;
+            const parsedId = db.extractSpreadsheetId(rawInput);
+            if (!parsedId) {
+                showToast("กรุณาวางลิงก์ Google Sheets หรือ Spreadsheet ID ให้ถูกต้อง");
+                sheetsSpreadsheetInput.focus();
+                return;
+            }
+
+            try {
+                sheetsLoadBtn.disabled = true;
+                const result = await db.loadSettingsFromSpreadsheet(parsedId);
+                settingsSpreadsheetId = result.spreadsheetId;
+                settingsSpreadsheetTitle = result.spreadsheetTitle;
+                settingsSpreadsheetUrl = result.spreadsheetUrl;
+                sheetsSpreadsheetInput.value = result.spreadsheetId;
+
+                if (!result.hasTeamsSheet || !result.hasTitlesSheet) {
+                    saveSettingsToLocalCache();
+                    updateSheetsConnectionUI();
+                    openSheetsConfirmDialog({
+                        title: "ไม่พบแท็บฐานข้อมูลในไฟล์ Google Sheets นี้",
+                        message: `ไฟล์ "${result.spreadsheetTitle}" ยังไม่มีแท็บ Teams และ ExcludedTitles ต้องการสร้างแท็บและบันทึกข้อมูลตั้งค่าปัจจุบันลงในไฟล์นี้หรือไม่?`,
+                        summaryLines: [
+                            `• ไฟล์ปลายทาง: ${result.spreadsheetTitle}`,
+                            `• จะเพิ่มแท็บและบันทึก Teams (${activeTeamRules.length} รายการ) และ ExcludedTitles (${activeTitleRules.length} หัวข้อ)`
+                        ],
+                        confirmText: "ยืนยันสร้างแท็บและบันทึกข้อมูล",
+                        onConfirm: async () => {
+                            await db.saveSettingsToSpreadsheet(result.spreadsheetId, {
+                                teamRules: activeTeamRules,
+                                titleRules: activeTitleRules
+                            });
+                            hasUnsavedSheetChanges = false;
+                            lastSheetSyncedAt = formatNowTimeLabel();
+                            saveSettingsToLocalCache();
+                            renderSettingsView();
+                            showToast("สร้างแท็บฐานข้อมูลและบันทึกข้อมูลลง Google Sheets เรียบร้อยแล้ว");
+                        }
+                    });
+                    return;
+                }
+
+                if (result.teamRules.length > 0) {
+                    activeTeamRules = result.teamRules;
+                }
+                if (result.titleRules.length > 0) {
+                    activeTitleRules = result.titleRules;
+                }
+                hasUnsavedSheetChanges = false;
+                lastSheetSyncedAt = formatNowTimeLabel();
+                saveSettingsToLocalCache();
+                reapplySettingsToImportedData({ resetFilters: false });
+                renderSettingsView();
+                showToast(`โหลดข้อมูลจาก Google Sheets (${activeTeamRules.length} ทีม / ${activeTitleRules.length} Title) เรียบร้อยแล้ว`);
+            } catch (err) {
+                if (err?.code === "TOKEN_EXPIRED" || err?.code === "NO_TOKEN") {
+                    currentGoogleAuth = { ...currentGoogleAuth, hasToken: false };
+                    updateSheetsConnectionUI();
+                }
+                showToast(err?.message || "โหลดข้อมูลจาก Google Sheets ไม่สำเร็จ");
+            } finally {
+                sheetsLoadBtn.disabled = false;
+            }
+        });
+
+        sheetsSaveBtn.addEventListener("click", () => {
+            const db = ensureGoogleBridgeAndToken();
+            if (!db) return;
+
+            const rawInput = sheetsSpreadsheetInput.value.trim() || settingsSpreadsheetId;
+            const parsedId = db.extractSpreadsheetId(rawInput);
+            if (!parsedId) {
+                showToast("กรุณาระบุลิงก์/ID ของ Google Sheets หรือกดสร้าง Google Sheet ใหม่ก่อน");
+                return;
+            }
+
+            openSheetsConfirmDialog({
+                title: "ยืนยันการบันทึกลง Google Sheets",
+                message: `ระบบจะอัปเดตข้อมูลในแท็บ Teams และ ExcludedTitles ของไฟล์ "${settingsSpreadsheetTitle || parsedId}" ให้ตรงกับรายการตั้งค่าปัจจุบันทั้งหมด`,
+                summaryLines: [
+                    `• Spreadsheet ID: ${parsedId}`,
+                    `• รายชื่อทีมที่จะบันทึก: ${activeTeamRules.length} รายการ`,
+                    `• หัวข้อ Title ที่จะบันทึก: ${activeTitleRules.length} หัวข้อ`
+                ],
+                confirmText: "ยืนยันบันทึกลง Google Sheets",
+                onConfirm: async () => {
+                    try {
+                        sheetsSaveBtn.disabled = true;
+                        const saved = await db.saveSettingsToSpreadsheet(parsedId, {
+                            teamRules: activeTeamRules,
+                            titleRules: activeTitleRules
+                        });
+                        settingsSpreadsheetId = saved.spreadsheetId;
+                        settingsSpreadsheetTitle = saved.spreadsheetTitle;
+                        settingsSpreadsheetUrl = saved.spreadsheetUrl;
+                        sheetsSpreadsheetInput.value = saved.spreadsheetId;
+                        hasUnsavedSheetChanges = false;
+                        lastSheetSyncedAt = formatNowTimeLabel();
+                        saveSettingsToLocalCache();
+                        updateSheetsConnectionUI();
+                        showToast("บันทึกการตั้งค่าลง Google Sheets เรียบร้อยแล้ว");
+                    } catch (err) {
+                        if (err?.code === "TOKEN_EXPIRED" || err?.code === "NO_TOKEN") {
+                            currentGoogleAuth = { ...currentGoogleAuth, hasToken: false };
+                            updateSheetsConnectionUI();
+                        }
+                        showToast(err?.message || "บันทึกลง Google Sheets ไม่สำเร็จ");
+                    } finally {
+                        sheetsSaveBtn.disabled = false;
+                    }
+                }
+            });
+        });
+
+        let googleAuthListenerAttached = false;
+        function attachGoogleAuthListener() {
+            if (googleAuthListenerAttached || !window.GoogleSheetsSettingsDb) return;
+            googleAuthListenerAttached = true;
+            window.GoogleSheetsSettingsDb.initGoogleAuth((snapshot) => {
+                currentGoogleAuth = snapshot;
+                updateSheetsConnectionUI();
+            });
+        }
+        if (window.GoogleSheetsSettingsDb) {
+            attachGoogleAuthListener();
+        } else {
+            window.addEventListener("googleSheetsDbReady", attachGoogleAuthListener);
+            window.addEventListener("DOMContentLoaded", attachGoogleAuthListener);
+        }
     </script>
 </body>
 </html>
