@@ -381,9 +381,9 @@
 
             <nav aria-label="เมนูหลัก" class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
                 <a href="#import-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">นำเข้าข้อมูล</a>
-                <a href="#team-summary-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">สรุปรายทีมช่าง</a>
-                <a href="#workorder-table-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">รายการติดตามงาน</a>
                 <a href="#aging-summary-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">งานเกินกำหนด</a>
+                <a href="#workorder-table-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">รายการติดตามงาน</a>
+                <a href="#team-summary-section" data-nav-target="workspace" class="workspace-nav-link hover:text-slate-900 transition-colors whitespace-nowrap shrink-0">สรุปรายทีมช่าง</a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -493,17 +493,12 @@
             </div>
         </div>
 
-        <!-- สรุปตัวเลขภาพรวม (KPI Strip 4 ช่อง) -->
-        <section id="kpiSection" aria-label="สรุปสถานะใบงาน" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- สรุปตัวเลขภาพรวม (KPI Strip 3 ช่อง) -->
+        <section id="kpiSection" aria-label="สรุปสถานะใบงาน" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
                 <p class="text-xs font-medium text-slate-500">ต้องตามปิดงาน (Scheduled + Processing)</p>
                 <p id="kpiFollowUp" class="text-2xl font-bold text-red-600 font-mono-tabular">0</p>
                 <p id="kpiFollowUpSub" class="text-xs text-slate-500">Processing 0 · Scheduled 0</p>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
-                <p class="text-xs font-medium text-slate-500">Completed + New (ยังไม่เลยวันตัดรอบ/ปิดแล้ว)</p>
-                <p id="kpiCompletedNew" class="text-2xl font-bold text-blue-600 font-mono-tabular">0</p>
-                <p id="kpiCompletedNewSub" class="text-xs text-slate-500">Completed 0 · New 0</p>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-1">
                 <p class="text-xs font-medium text-slate-500">ใบงานทั้งหมดในไฟล์</p>
@@ -517,56 +512,92 @@
             </div>
         </section>
 
-        <!-- ส่วนสรุปงานค้างรายทีมช่าง (มีช่องค้นหาเฉพาะทีม + ปุ่มคัดลอกเป็นตาราง) -->
-        <section id="team-summary-section" class="hidden bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div>
-                        <h2 class="text-sm font-bold text-slate-900">สรุปรายทีมช่างที่ต้องตามปิดงาน</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">คลิกชื่อทีมเพื่อกรองรายการ หรือกด "คัดลอกตามทีม" เพื่อคัดลอกเป็นตารางส่งแจ้งทีมช่าง</p>
-                    </div>
+        <!-- ส่วนติดตามงานค้างเกินกำหนด (เกิน 30 วัน / ปัจจุบัน - 29 วัน / งานทั้งหมด เฉพาะ Scheduled + Processing) -->
+        <section id="aging-summary-section" class="hidden bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900">ติดตามงานค้างเกินกำหนด (เกิน 30 วัน / ปัจจุบัน - 29 วัน / ทั้งหมด)</h2>
+                    <p class="text-xs text-slate-500">ตรวจสอบเฉพาะงานกลุ่ม Scheduled + Processing โดยแยกรายชื่อทีมรีแลคเป็นรายทีม พร้อมกดขยายดูและเลือกงานที่ต้องการติดตามได้ทันที</p>
                 </div>
-
-                <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
-                    <div class="relative flex-1 min-w-[200px]">
-                        <svg width="16" height="16" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8" />
-                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                        </svg>
-                        <input type="search" id="teamSummarySearchInput" placeholder="ค้นหา Request, Access, ช่าง, ทีม, เบอร์..." aria-label="ค้นหา Request, Access, ช่าง, ทีม ในตารางสรุปรายทีม"
-                               class="w-full h-9 pl-9 pr-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-                    </div>
-                    <select id="teamSummaryRegionFilter" aria-label="เลือกกรองภูมิภาคในตารางสรุปรายทีมช่าง"
-                            class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <option value="">ทุกภูมิภาค (Region)</option>
-                    </select>
-                    <select id="teamSummaryFilterSelect" aria-label="เลือกกรองทีมช่าง"
-                            class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 w-full sm:w-56 lg:w-60 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <option value="">ทุกทีมช่าง (แสดงทั้งหมด)</option>
-                    </select>
-                    <button type="button" id="teamSummaryLosBtn" aria-pressed="false"
-                            class="h-9 px-3.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-sky-50 hover:border-sky-300 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
-                        กรอง Title: Los
-                    </button>
-                    <button type="button" id="clearTeamFilterBtn" class="hidden h-9 px-3.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
-                        ล้างตัวกรองทีม
-                    </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <span id="agingSummaryTotalText"
+                          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-mono-tabular">
+                        รวมงานเกิน 30 วัน: 0 งาน (0 ทีม)
+                    </span>
                 </div>
             </div>
-            <div class="overflow-x-auto max-h-[320px]">
+
+            <!-- ปุ่มตัวเลือกช่วงเวลา: เกิน 30 วัน / ปัจจุบัน - 29 วัน / งานทั้งหมด -->
+            <div class="px-6 py-5 border-b border-slate-200 bg-white space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto" role="group" aria-label="เลือกช่วงเวลางานค้างเกินกำหนด">
+                    <button type="button" data-aging-mode="over30"
+                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-rose-500 bg-rose-100 text-rose-950 shadow-sm cursor-pointer transition-all">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานเกิน 30 วัน</span>
+                        <span class="text-[11px] font-medium opacity-75 mt-0.5">ค้าง 30 วันขึ้นไป</span>
+                        <span id="agingCountOver30" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
+                        <span id="agingTeamsCountOver30" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-rose-900 border border-rose-300 font-mono-tabular">0 ทีม</span>
+                    </button>
+
+                    <button type="button" data-aging-mode="under29"
+                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-amber-50 hover:border-amber-400 cursor-pointer transition-all">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานปัจจุบัน - 29 วัน</span>
+                        <span class="text-[11px] font-medium opacity-75 mt-0.5">ปัจจุบัน แต่ไม่เกิน 29 วัน</span>
+                        <span id="agingCountUnder29" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
+                        <span id="agingTeamsCountUnder29" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-slate-800 border border-slate-300 font-mono-tabular">0 ทีม</span>
+                    </button>
+
+                    <button type="button" data-aging-mode="all"
+                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-sky-50 hover:border-sky-400 cursor-pointer transition-all">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานทั้งหมด</span>
+                        <span class="text-[11px] font-medium opacity-75 mt-0.5">รวมงานค้างตามปิดทั้งหมด</span>
+                        <span id="agingCountAll" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
+                        <span id="agingTeamsCountAll" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-slate-800 border border-slate-300 font-mono-tabular">0 ทีม</span>
+                    </button>
+                </div>
+
+                <!-- แถบกรองข้อมูลรายทีมในหัวข้อ งานค้างเกินกำหนด -->
+                <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                    <div class="text-xs font-medium text-slate-600">
+                        แสดงรายชื่อทีมช่าง (Contract Team) แยกเป็นรายทีม — กดปุ่มลูกศรหน้าชื่อทีมหรือจำนวนงานเพื่อเปิดดูและเลือกใบงานที่ต้องการตาม
+                    </div>
+                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+                        <div class="relative flex-1 min-w-[200px]">
+                            <svg width="16" height="16" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="search" id="agingSummarySearchInput" placeholder="ค้นหา Request, Access, ช่าง, ทีม, เบอร์..." aria-label="ค้นหา Request, Access, ช่าง, ทีม ในตารางงานเกินกำหนด"
+                                   class="w-full h-9 pl-9 pr-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                        </div>
+                        <select id="agingSummaryRegionFilter" aria-label="เลือกกรองภูมิภาคในตารางงานเกินกำหนด"
+                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">ทุกภูมิภาค (Region)</option>
+                        </select>
+                        <select id="agingSummaryFilterSelect" aria-label="เลือกกรองทีมช่างในตารางงานเกินกำหนด"
+                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 w-full sm:w-56 lg:w-64 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">ทุกทีม</option>
+                        </select>
+                        <button type="button" id="clearAgingFilterBtn" class="hidden h-9 px-3.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                            ล้างตัวกรองทีม
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[600px]">
                 <table class="w-full text-left border-collapse text-sm">
                     <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
                         <tr>
                             <th class="px-4 py-2.5 whitespace-nowrap">ทีมช่าง (Contract Team)</th>
                             <th class="px-4 py-2.5 whitespace-nowrap">ภูมิภาค</th>
-                            <th class="px-4 py-2.5 whitespace-nowrap text-right">ต้องตามปิด</th>
+                            <th id="agingCountColHeader" class="px-4 py-2.5 whitespace-nowrap text-right">งานเกิน 30 วัน</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">Processing</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">Scheduled</th>
                             <th class="px-4 py-2.5 whitespace-nowrap">งานค้างเก่าสุด</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">ดำเนินการ</th>
                         </tr>
                     </thead>
-                    <tbody id="teamSummaryBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+                    <tbody id="agingSummaryBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
                 </table>
             </div>
         </section>
@@ -685,8 +716,9 @@
                         <button type="button" data-page-size="140" class="table-page-size-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition-colors font-mono-tabular">140</button>
                         <button type="button" data-page-size="0" class="table-page-size-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-100 text-blue-900 border border-blue-300 cursor-pointer transition-colors">ทั้งหมด</button>
                     </div>
-                    <div class="flex items-center gap-2 font-mono-tabular">
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono-tabular">
                         <span id="rowCount">ทั้งหมด 0 รายการ</span>
+                        <button type="button" id="duplicateCountBtn" class="hidden inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-md transition-colors"></button>
                         <span id="activeTeamBadge" class="hidden text-blue-700 font-semibold"></span>
                     </div>
                 </div>
@@ -724,89 +756,56 @@
             </div>
         </section>
 
-        <!-- ส่วนติดตามงานค้างเกินกำหนด (งานเกิน 30 วัน / 15 วัน / 7 วัน เฉพาะ Scheduled + Processing) -->
-        <section id="aging-summary-section" class="hidden bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-sm font-bold text-slate-900">ติดตามงานค้างเกินกำหนด (งานเกิน 30 วัน / 15 วัน / 7 วัน)</h2>
-                    <p class="text-xs text-slate-500">ตรวจสอบเฉพาะงานกลุ่ม Scheduled + Processing ที่ค้างเกินระยะเวลาที่เลือก เพื่อเร่งตามปิดงานรายทีมช่าง</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <span id="agingSummaryTotalText"
-                          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-mono-tabular">
-                        รวมงานเกิน 30 วัน: 0 งาน (0 ทีม)
-                    </span>
-                </div>
-            </div>
-
-            <!-- ปุ่มตัวเลือกช่วงเวลาค้างเกิน 30 / 15 / 7 วัน (คลิกเพื่อกรองทันที) -->
-            <div class="px-6 py-5 border-b border-slate-200 bg-white space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto" role="group" aria-label="เลือกช่วงเวลางานค้างเกินกำหนด">
-                    <button type="button" data-aging-days="30"
-                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-rose-500 bg-rose-100 text-rose-950 shadow-sm cursor-pointer transition-all">
-                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานเกิน 30 วัน</span>
-                        <span id="agingCount30" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
-                        <span id="agingTeamsCount30" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-rose-900 border border-rose-300 font-mono-tabular">0 ทีม</span>
-                    </button>
-
-                    <button type="button" data-aging-days="15"
-                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-amber-50 hover:border-amber-400 cursor-pointer transition-all">
-                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานเกิน 15 วัน</span>
-                        <span id="agingCount15" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
-                        <span id="agingTeamsCount15" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-slate-800 border border-slate-300 font-mono-tabular">0 ทีม</span>
-                    </button>
-
-                    <button type="button" data-aging-days="7"
-                            class="aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-sky-50 hover:border-sky-400 cursor-pointer transition-all">
-                        <span class="text-base sm:text-lg font-extrabold tracking-tight">งานเกิน 7 วัน</span>
-                        <span id="agingCount7" class="mt-2 text-3xl font-extrabold font-mono-tabular leading-none">0 งาน</span>
-                        <span id="agingTeamsCount7" class="mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-slate-800 border border-slate-300 font-mono-tabular">0 ทีม</span>
-                    </button>
-                </div>
-
-                <!-- แถบกรองข้อมูลเหมือนหัวข้อ สรุปรายทีมช่างที่ต้องตามปิดงาน -->
-                <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                    <div class="text-xs font-medium text-slate-600">
-                        แสดงรายชื่อทีมช่าง (Contract Team) ที่มีงาน Scheduled + Processing ค้างเกินตามช่วงเวลาที่เลือก
-                    </div>
-                    <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
-                        <div class="relative flex-1 min-w-[200px]">
-                            <svg width="16" height="16" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8" />
-                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                            </svg>
-                            <input type="search" id="agingSummarySearchInput" placeholder="ค้นหา Request, Access, ช่าง, ทีม, เบอร์..." aria-label="ค้นหา Request, Access, ช่าง, ทีม ในตารางงานเกินกำหนด"
-                                   class="w-full h-9 pl-9 pr-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-                        </div>
-                        <select id="agingSummaryRegionFilter" aria-label="เลือกกรองภูมิภาคในตารางงานเกินกำหนด"
-                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                            <option value="">ทุกภูมิภาค (Region)</option>
-                        </select>
-                        <select id="agingSummaryFilterSelect" aria-label="เลือกกรองทีมช่างในตารางงานเกินกำหนด"
-                                class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 w-full sm:w-56 lg:w-60 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                            <option value="">ทุกทีมช่าง (แสดงทั้งหมด)</option>
-                        </select>
-                        <button type="button" id="clearAgingFilterBtn" class="hidden h-9 px-3.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
-                            ล้างตัวกรองทีม
-                        </button>
+        <!-- ส่วนสรุปงานค้างรายทีมช่าง (มีช่องค้นหาเฉพาะทีม + ปุ่มคัดลอกเป็นตาราง) -->
+        <section id="team-summary-section" class="hidden bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">สรุปรายทีมช่างที่ต้องตามปิดงาน</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">คลิกชื่อทีมเพื่อกรองรายการ หรือกด "คัดลอกตามทีม" เพื่อคัดลอกเป็นตารางส่งแจ้งทีมช่าง</p>
                     </div>
                 </div>
-            </div>
 
-            <div class="overflow-x-auto max-h-[360px]">
+                <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+                    <div class="relative flex-1 min-w-[200px]">
+                        <svg width="16" height="16" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="search" id="teamSummarySearchInput" placeholder="ค้นหา Request, Access, ช่าง, ทีม, เบอร์..." aria-label="ค้นหา Request, Access, ช่าง, ทีม ในตารางสรุปรายทีม"
+                               class="w-full h-9 pl-9 pr-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                    </div>
+                    <select id="teamSummaryRegionFilter" aria-label="เลือกกรองภูมิภาคในตารางสรุปรายทีมช่าง"
+                            class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="">ทุกภูมิภาค (Region)</option>
+                    </select>
+                    <select id="teamSummaryFilterSelect" aria-label="เลือกกรองทีมช่าง"
+                            class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-800 w-full sm:w-56 lg:w-60 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="">ทุกทีมช่าง (แสดงทั้งหมด)</option>
+                    </select>
+                    <button type="button" id="teamSummaryLosBtn" aria-pressed="false"
+                            class="h-9 px-3.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-sky-50 hover:border-sky-300 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                        กรอง Title: Los
+                    </button>
+                    <button type="button" id="clearTeamFilterBtn" class="hidden h-9 px-3.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+                        ล้างตัวกรองทีม
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto max-h-[320px]">
                 <table class="w-full text-left border-collapse text-sm">
                     <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
                         <tr>
                             <th class="px-4 py-2.5 whitespace-nowrap">ทีมช่าง (Contract Team)</th>
                             <th class="px-4 py-2.5 whitespace-nowrap">ภูมิภาค</th>
-                            <th id="agingCountColHeader" class="px-4 py-2.5 whitespace-nowrap text-right">งานเกิน 30 วัน</th>
+                            <th class="px-4 py-2.5 whitespace-nowrap text-right">ต้องตามปิด</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">Processing</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">Scheduled</th>
                             <th class="px-4 py-2.5 whitespace-nowrap">งานค้างเก่าสุด</th>
                             <th class="px-4 py-2.5 whitespace-nowrap text-right">ดำเนินการ</th>
                         </tr>
                     </thead>
-                    <tbody id="agingSummaryBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+                    <tbody id="teamSummaryBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
                 </table>
             </div>
         </section>
@@ -1052,6 +1051,27 @@
         </div>
     </div>
 
+    <!-- หน้าต่างแสดงรายการ Request No. / Access ที่ซ้ำกันในตาราง -->
+    <div id="duplicateModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="duplicateModalTitle">
+        <div class="bg-white border border-slate-200 rounded-xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-lg">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 id="duplicateModalTitle" class="text-base font-bold text-slate-900">รายการ Request No. / Access ที่ซ้ำกัน</h3>
+                    <p id="duplicateModalSubtitle" class="text-xs text-slate-500 mt-0.5 font-mono-tabular"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <input type="search" id="duplicateModalSearchInput" placeholder="ค้นหา Request No., Access, ทีม, ช่าง..."
+                           aria-label="ค้นหาในรายการที่ซ้ำกัน"
+                           class="h-8 px-3 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 w-56" />
+                    <button type="button" id="closeDuplicateModalBtn" class="h-8 px-3 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors">
+                        ปิด
+                    </button>
+                </div>
+            </div>
+            <div id="duplicateModalContent" class="p-6 overflow-y-auto space-y-4 text-xs"></div>
+        </div>
+    </div>
+
     <!-- หน้าต่างยืนยันก่อนเขียน/แก้ไขข้อมูลใน Google Sheets หรือคืนค่าตั้งต้น -->
     <div id="sheetsConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="sheetsConfirmTitle">
         <div class="bg-white border border-slate-200 rounded-xl max-w-lg w-full overflow-hidden shadow-lg">
@@ -1093,7 +1113,11 @@
         let transformedJobs = [];
         let activeBucket = "followup"; // followup (Scheduled+Processing) | completed_new (Completed+New) | all
         let selectedTeamKey = "";
-        let activeAgingDays = 30;
+        let selectedTeamFilterMode = "group"; // group (จากสรุปรายทีม) | short (จากงานเกินกำหนดแบบแยกรายทีม)
+        let activeAgingMode = "over30"; // over30 | under29 | all
+        let expandedAgingTeams = new Set();
+        let agingTeamSelectedRowIds = new Map();
+        let currentDuplicateGroups = [];
         let teamSummaryLosOnly = false;
         let tableLosOnly = false;
         let tablePageSize = 0; // 0 = ทั้งหมด | 30 | 60 | 90 | 140
@@ -1126,6 +1150,7 @@
         const teamSummaryLosBtn = document.getElementById("teamSummaryLosBtn");
         const clearTeamFilterBtn = document.getElementById("clearTeamFilterBtn");
         const activeTeamBadge = document.getElementById("activeTeamBadge");
+        const duplicateCountBtn = document.getElementById("duplicateCountBtn");
 
         const agingSummaryBody = document.getElementById("agingSummaryBody");
         const agingSummarySearchInput = document.getElementById("agingSummarySearchInput");
@@ -1152,6 +1177,11 @@
         const detailModal = document.getElementById("detailModal");
         const closeModalBtn = document.getElementById("closeModalBtn");
         const modalCopyBtn = document.getElementById("modalCopyBtn");
+        const duplicateModal = document.getElementById("duplicateModal");
+        const closeDuplicateModalBtn = document.getElementById("closeDuplicateModalBtn");
+        const duplicateModalSubtitle = document.getElementById("duplicateModalSubtitle");
+        const duplicateModalSearchInput = document.getElementById("duplicateModalSearchInput");
+        const duplicateModalContent = document.getElementById("duplicateModalContent");
         const toastNotice = document.getElementById("toastNotice");
         const lightModeBtn = document.getElementById("lightModeBtn");
         const darkModeBtn = document.getElementById("darkModeBtn");
@@ -1335,7 +1365,11 @@
             allTransformedJobs = [];
             transformedJobs = [];
             selectedTeamKey = "";
-            activeAgingDays = 30;
+            selectedTeamFilterMode = "group";
+            activeAgingMode = "over30";
+            expandedAgingTeams.clear();
+            agingTeamSelectedRowIds.clear();
+            currentDuplicateGroups = [];
             teamSummaryLosOnly = false;
             tableLosOnly = false;
             currentTablePage = 1;
@@ -1419,6 +1453,122 @@
             return rows;
         }
 
+        function normalizeZipHeadersForSheetJs(rawBytes) {
+            if (!(rawBytes instanceof Uint8Array) || rawBytes.length < 22) return rawBytes;
+            // Only process standard ZIP archives (.xlsx starts with PK\x03\x04)
+            if (rawBytes[0] !== 0x50 || rawBytes[1] !== 0x4b || rawBytes[2] !== 0x03 || rawBytes[3] !== 0x04) {
+                return rawBytes;
+            }
+
+            const view = new DataView(rawBytes.buffer, rawBytes.byteOffset, rawBytes.byteLength);
+            const minScan = Math.max(0, rawBytes.length - 65557);
+            let eocdPos = -1;
+            for (let i = rawBytes.length - 22; i >= minScan; i--) {
+                if (
+                    rawBytes[i] === 0x50 &&
+                    rawBytes[i + 1] === 0x4b &&
+                    rawBytes[i + 2] === 0x05 &&
+                    rawBytes[i + 3] === 0x06
+                ) {
+                    const commentLen = view.getUint16(i + 20, true);
+                    if (i + 22 + commentLen === rawBytes.length) {
+                        eocdPos = i;
+                        break;
+                    }
+                    if (eocdPos === -1) eocdPos = i;
+                }
+            }
+            if (eocdPos === -1) return rawBytes;
+
+            const entryCount = view.getUint16(eocdPos + 10, true);
+            const cdOffset = view.getUint32(eocdPos + 16, true);
+            if (entryCount === 0xffff || cdOffset === 0xffffffff || cdOffset >= eocdPos) {
+                return rawBytes;
+            }
+
+            let out = null;
+            let pos = cdOffset;
+            for (let i = 0; i < entryCount; i++) {
+                if (pos + 46 > eocdPos) break;
+                if (
+                    rawBytes[pos] !== 0x50 ||
+                    rawBytes[pos + 1] !== 0x4b ||
+                    rawBytes[pos + 2] !== 0x01 ||
+                    rawBytes[pos + 3] !== 0x02
+                ) {
+                    break;
+                }
+
+                let cdCrc32 = view.getUint32(pos + 16, true);
+                let cdCsz = view.getUint32(pos + 20, true);
+                let cdUsz = view.getUint32(pos + 24, true);
+                const nameLen = view.getUint16(pos + 28, true);
+                const extraLen = view.getUint16(pos + 30, true);
+                const commentLen = view.getUint16(pos + 32, true);
+                let lfhOffset = view.getUint32(pos + 42, true);
+
+                // Resolve ZIP64 extra field (0x0001) if any size/offset uses 0xFFFFFFFF sentinel
+                if ((cdUsz === 0xffffffff || cdCsz === 0xffffffff || lfhOffset === 0xffffffff) && extraLen >= 4) {
+                    let efPos = pos + 46 + nameLen;
+                    const efEnd = Math.min(eocdPos, efPos + extraLen);
+                    while (efPos + 4 <= efEnd) {
+                        const tag = view.getUint16(efPos, true);
+                        const sz = view.getUint16(efPos + 2, true);
+                        if (tag === 0x0001 && efPos + 4 + sz <= efEnd) {
+                            let zPos = efPos + 4;
+                            if (cdUsz === 0xffffffff && zPos + 8 <= efPos + 4 + sz) {
+                                const lo = view.getUint32(zPos, true);
+                                const hi = view.getUint32(zPos + 4, true);
+                                if (hi === 0) cdUsz = lo;
+                                zPos += 8;
+                            }
+                            if (cdCsz === 0xffffffff && zPos + 8 <= efPos + 4 + sz) {
+                                const lo = view.getUint32(zPos, true);
+                                const hi = view.getUint32(zPos + 4, true);
+                                if (hi === 0) cdCsz = lo;
+                                zPos += 8;
+                            }
+                            if (lfhOffset === 0xffffffff && zPos + 8 <= efPos + 4 + sz) {
+                                const lo = view.getUint32(zPos, true);
+                                const hi = view.getUint32(zPos + 4, true);
+                                if (hi === 0) lfhOffset = lo;
+                            }
+                            break;
+                        }
+                        efPos += 4 + sz;
+                    }
+                }
+
+                if (
+                    cdCsz !== 0xffffffff &&
+                    cdUsz !== 0xffffffff &&
+                    lfhOffset !== 0xffffffff &&
+                    lfhOffset + 30 <= cdOffset &&
+                    rawBytes[lfhOffset] === 0x50 &&
+                    rawBytes[lfhOffset + 1] === 0x4b &&
+                    rawBytes[lfhOffset + 2] === 0x03 &&
+                    rawBytes[lfhOffset + 3] === 0x04
+                ) {
+                    const lfhFlags = view.getUint16(lfhOffset + 6, true);
+                    const lfhCsz = view.getUint32(lfhOffset + 18, true);
+                    const lfhUsz = view.getUint32(lfhOffset + 22, true);
+                    if ((lfhFlags & 0x0008) !== 0 || lfhCsz !== cdCsz || lfhUsz !== cdUsz) {
+                        if (!out) out = new Uint8Array(rawBytes);
+                        const outView = new DataView(out.buffer, out.byteOffset, out.byteLength);
+                        // Clear bit 3 (Data Descriptor flag) so SheetJS uses exact CD sizes without misreading ZIP64 descriptors
+                        outView.setUint16(lfhOffset + 6, lfhFlags & ~0x0008, true);
+                        outView.setUint32(lfhOffset + 14, cdCrc32, true);
+                        outView.setUint32(lfhOffset + 18, cdCsz, true);
+                        outView.setUint32(lfhOffset + 22, cdUsz, true);
+                    }
+                }
+
+                pos += 46 + nameLen + extraLen + commentLen;
+            }
+
+            return out || rawBytes;
+        }
+
         function readSingleFile(file) {
             return new Promise((resolve, reject) => {
                 const lowerName = file.name.toLowerCase();
@@ -1464,7 +1614,8 @@
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     try {
-                        const data = new Uint8Array(e.target.result);
+                        const rawData = new Uint8Array(e.target.result);
+                        const data = normalizeZipHeadersForSheetJs(rawData);
                         const workbook = XLSX.read(data, { type: "array", cellDates: true });
                         if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
                             reject(new Error(`ไม่พบแผ่นงาน (Sheet) ภายในไฟล์ "${file.name}"`));
@@ -2055,7 +2206,10 @@
             rawRows = filteredRows;
             if (resetFilters) {
                 selectedTeamKey = "";
-                activeAgingDays = 30;
+                selectedTeamFilterMode = "group";
+                activeAgingMode = "over30";
+                expandedAgingTeams.clear();
+                agingTeamSelectedRowIds.clear();
                 teamSummaryLosOnly = false;
                 tableLosOnly = false;
                 currentTablePage = 1;
@@ -2071,8 +2225,14 @@
             transformAllRows();
             populateFilterOptions();
 
-            if (selectedTeamKey && !transformedJobs.some((j) => j.contractTeamGroup === selectedTeamKey)) {
+            const hasTeamKey = selectedTeamKey && transformedJobs.some((j) =>
+                selectedTeamFilterMode === "short"
+                    ? j.contractTeamShort === selectedTeamKey
+                    : j.contractTeamGroup === selectedTeamKey
+            );
+            if (selectedTeamKey && !hasTeamKey) {
                 selectedTeamKey = "";
+                selectedTeamFilterMode = "group";
                 teamSummaryFilterSelect.value = "";
             }
 
@@ -2131,14 +2291,10 @@
 
             const procCount = followupJobs.filter((j) => j.taskStatus.toLowerCase() === "processing").length;
             const schedCount = followupJobs.filter((j) => j.taskStatus.toLowerCase() === "scheduled").length;
-            const compCount = completedNewJobs.filter((j) => j.subType === "completed").length;
-            const newCount = completedNewJobs.filter((j) => j.subType === "new").length;
 
             // KPI
             document.getElementById("kpiFollowUp").textContent = followupJobs.length.toLocaleString("th-TH");
             document.getElementById("kpiFollowUpSub").textContent = `Processing ${procCount} · Scheduled ${schedCount}`;
-            document.getElementById("kpiCompletedNew").textContent = completedNewJobs.length.toLocaleString("th-TH");
-            document.getElementById("kpiCompletedNewSub").textContent = `Completed ${compCount} · New ${newCount}`;
             document.getElementById("kpiTotal").textContent = transformedJobs.length.toLocaleString("th-TH");
 
             const uniqueFollowupTeams = new Set(followupJobs.map((j) => j.contractTeamGroup));
@@ -2203,15 +2359,18 @@
             );
         }
 
-        function buildTeamEntryList(jobs) {
+        function buildTeamEntryList(jobs, options = {}) {
+            const splitAllTeams = Boolean(options && options.splitAllTeams);
             const teamMap = new Map();
             jobs.forEach((job) => {
-                const key = job.contractTeamGroup || "-";
+                const key = splitAllTeams
+                    ? (job.contractTeamShort || "-")
+                    : (job.contractTeamGroup || "-");
                 if (!teamMap.has(key)) {
                     teamMap.set(key, {
                         teamShort: key,
                         isRelaxTeam: job.isRelaxTeam,
-                        isSeparateRelaxTeam: Boolean(job.isSeparateRelaxTeam),
+                        isSeparateRelaxTeam: splitAllTeams ? Boolean(job.isRelaxTeam) : Boolean(job.isSeparateRelaxTeam),
                         subTeams: new Set(),
                         rawTeams: new Set(),
                         regions: new Set(),
@@ -2223,7 +2382,9 @@
                     });
                 }
                 const entry = teamMap.get(key);
-                if (job.isSeparateRelaxTeam) entry.isSeparateRelaxTeam = true;
+                if (splitAllTeams ? job.isRelaxTeam : job.isSeparateRelaxTeam) {
+                    entry.isSeparateRelaxTeam = true;
+                }
                 if (job.contractTeamShort) entry.subTeams.add(job.contractTeamShort);
                 if (job.contractTeamRaw) entry.rawTeams.add(job.contractTeamRaw);
                 if (job.region) entry.regions.add(job.region);
@@ -2247,7 +2408,7 @@
             });
         }
 
-        function createTeamCellContent(t, isSelected, onTeamClick) {
+        function createTeamCellContent(t, isSelected, onTeamClick, prefixControl = null) {
             const tdTeam = document.createElement("td");
             const isEveningOnly = isEveningFollowupTeam(t);
             const isWnpSplit = isWnpSplitTeam(t);
@@ -2257,7 +2418,13 @@
             } else if (isWnpSplit) {
                 tdTeam.className = "px-4 py-2.5 font-medium text-slate-900 max-w-md border-l-4 border-l-violet-500";
             } else {
-                tdTeam.className = "px-4 py-2.5 font-medium text-slate-900 max-w-xs";
+                tdTeam.className = "px-4 py-2.5 font-medium text-slate-900 max-w-md";
+            }
+
+            const topRow = document.createElement("div");
+            topRow.className = "flex items-center gap-1.5 min-w-0";
+            if (prefixControl) {
+                topRow.appendChild(prefixControl);
             }
 
             const teamBtn = document.createElement("button");
@@ -2282,11 +2449,14 @@
             teamBtn.textContent = t.teamShort;
             teamBtn.title = Array.from(t.rawTeams).join("\n");
             teamBtn.addEventListener("click", onTeamClick);
-            tdTeam.appendChild(teamBtn);
+            topRow.appendChild(teamBtn);
+            tdTeam.appendChild(topRow);
+
+            const contentIndentClass = prefixControl ? "pl-7" : "";
 
             if (isEveningOnly || t.isSeparateRelaxTeam) {
                 const badgeWrap = document.createElement("div");
-                badgeWrap.className = "mt-1 flex flex-wrap items-center gap-1.5";
+                badgeWrap.className = `mt-1 flex flex-wrap items-center gap-1.5 ${contentIndentClass}`.trim();
                 if (t.isRelaxTeam) {
                     const relaxTag = document.createElement("span");
                     relaxTag.className = "inline-block text-xs font-bold text-blue-900 bg-blue-100 border border-blue-300 px-2 py-0.5 rounded-md whitespace-nowrap";
@@ -2302,7 +2472,7 @@
                 tdTeam.appendChild(badgeWrap);
             } else if (t.isRelaxTeam) {
                 const subInfo = document.createElement("div");
-                subInfo.className = "text-xs text-slate-500 truncate mt-0.5";
+                subInfo.className = `text-xs text-slate-500 truncate mt-0.5 ${contentIndentClass}`.trim();
                 subInfo.textContent = `รวม ${t.subTeams.size} ทีมย่อย: ${Array.from(t.subTeams).join(", ")}`;
                 subInfo.title = Array.from(t.subTeams).join("\n");
                 tdTeam.appendChild(subInfo);
@@ -2315,7 +2485,11 @@
             if (selectedTeamKey === "ทีมรีแลค") {
                 teamScopeFilter.value = "relax";
             } else if (selectedTeamKey) {
-                const selectedObj = transformedJobs.find((j) => j.contractTeamGroup === selectedTeamKey);
+                const selectedObj = transformedJobs.find((j) =>
+                    selectedTeamFilterMode === "short"
+                        ? j.contractTeamShort === selectedTeamKey
+                        : j.contractTeamGroup === selectedTeamKey
+                );
                 if (selectedObj && selectedObj.isRelaxTeam && teamScopeFilter.value === "other") {
                     teamScopeFilter.value = "";
                 } else if (selectedObj && !selectedObj.isRelaxTeam && teamScopeFilter.value === "relax") {
@@ -2392,7 +2566,7 @@
                 opt.textContent = `${t.teamShort} (${t.jobs.length})`;
                 teamSummaryFilterSelect.appendChild(opt);
             });
-            if (selectedTeamKey && allTeams.some((t) => t.teamShort === selectedTeamKey)) {
+            if (selectedTeamKey && selectedTeamFilterMode === "group" && allTeams.some((t) => t.teamShort === selectedTeamKey)) {
                 teamSummaryFilterSelect.value = selectedTeamKey;
             } else if (prevSelect && allTeams.some((t) => t.teamShort === prevSelect)) {
                 teamSummaryFilterSelect.value = prevSelect;
@@ -2419,9 +2593,11 @@
                 const frag = document.createDocumentFragment();
                 visibleTeams.forEach((t) => {
                     const tr = document.createElement("tr");
-                    const isSelected = selectedTeamKey === t.teamShort;
+                    const isSelected = selectedTeamKey === t.teamShort && selectedTeamFilterMode === "group";
                     const { tdTeam, isEveningOnly, isWnpSplit } = createTeamCellContent(t, isSelected, () => {
-                        selectedTeamKey = selectedTeamKey === t.teamShort ? "" : t.teamShort;
+                        const isSame = selectedTeamKey === t.teamShort && selectedTeamFilterMode === "group";
+                        selectedTeamKey = isSame ? "" : t.teamShort;
+                        selectedTeamFilterMode = "group";
                         teamSummaryFilterSelect.value = selectedTeamKey;
                         syncTeamScopeWithSelectedKey();
                         if (selectedTeamKey) {
@@ -2512,51 +2688,77 @@
             }
         }
 
+        function matchAgingModeJob(job, mode) {
+            if (mode === "over30") {
+                return Boolean(job.planDate && job.diffDays >= 30);
+            }
+            if (mode === "under29") {
+                return !job.planDate || job.diffDays <= 29;
+            }
+            return true; // "all"
+        }
+
+        function getAgingModeLabel(mode) {
+            if (mode === "over30") return "งานเกิน 30 วัน";
+            if (mode === "under29") return "งานปัจจุบัน - 29 วัน";
+            return "งานทั้งหมด";
+        }
+
         function renderAgingSummary(followupJobs) {
             agingSummaryBody.replaceChildren();
 
-            // คำนวณยอดงานเกิน 30 / 15 / 7 วัน เฉพาะ Scheduled + Processing
-            const buckets = [30, 15, 7];
-            buckets.forEach((days) => {
-                const matched = followupJobs.filter((j) => j.planDate && j.diffDays > days);
-                const teamCount = new Set(matched.map((j) => j.contractTeamGroup || "-")).size;
-                document.getElementById(`agingCount${days}`).textContent = `${matched.length.toLocaleString("th-TH")} งาน`;
-                document.getElementById(`agingTeamsCount${days}`).textContent = `${teamCount.toLocaleString("th-TH")} ทีม`;
+            // คำนวณยอด 3 กรอบ: เกิน 30 วัน (>=30), ปัจจุบัน - ไม่เกิน 29 วัน (<=29), งานทั้งหมด
+            const modeMeta = [
+                { mode: "over30", countId: "agingCountOver30", teamsId: "agingTeamsCountOver30" },
+                { mode: "under29", countId: "agingCountUnder29", teamsId: "agingTeamsCountUnder29" },
+                { mode: "all", countId: "agingCountAll", teamsId: "agingTeamsCountAll" }
+            ];
+            modeMeta.forEach(({ mode, countId, teamsId }) => {
+                const matched = followupJobs.filter((j) => matchAgingModeJob(j, mode));
+                const teamCount = new Set(matched.map((j) => j.contractTeamShort || "-")).size;
+                document.getElementById(countId).textContent = `${matched.length.toLocaleString("th-TH")} งาน`;
+                document.getElementById(teamsId).textContent = `${teamCount.toLocaleString("th-TH")} ทีม`;
             });
 
-            // อัปเดตสไตล์ปุ่มการ์ดที่ถูกเลือก (30 วัน / 15 วัน / 7 วัน)
+            // อัปเดตสไตล์ปุ่มการ์ดที่ถูกเลือก
             const activeCardClasses = {
-                30: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-rose-500 bg-rose-100 text-rose-950 shadow-sm cursor-pointer transition-all",
-                15: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-amber-500 bg-amber-100 text-amber-950 shadow-sm cursor-pointer transition-all",
-                7: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-sky-500 bg-sky-100 text-sky-950 shadow-sm cursor-pointer transition-all"
+                over30: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-rose-500 bg-rose-100 text-rose-950 shadow-sm cursor-pointer transition-all",
+                under29: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-amber-500 bg-amber-100 text-amber-950 shadow-sm cursor-pointer transition-all",
+                all: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-sky-500 bg-sky-100 text-sky-950 shadow-sm cursor-pointer transition-all"
             };
             const inactiveCardClasses = {
-                30: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-rose-50 hover:border-rose-400 cursor-pointer transition-all",
-                15: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-amber-50 hover:border-amber-400 cursor-pointer transition-all",
-                7: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-sky-50 hover:border-sky-400 cursor-pointer transition-all"
+                over30: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-rose-50 hover:border-rose-400 cursor-pointer transition-all",
+                under29: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-amber-50 hover:border-amber-400 cursor-pointer transition-all",
+                all: "aging-range-btn flex flex-col items-center justify-center rounded-2xl px-5 py-5 border-2 border-slate-300 bg-slate-100 text-slate-900 hover:bg-sky-50 hover:border-sky-400 cursor-pointer transition-all"
             };
             const activeBadgeClasses = {
-                30: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-rose-900 border border-rose-300 font-mono-tabular",
-                15: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-amber-900 border border-amber-300 font-mono-tabular",
-                7: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-sky-900 border border-sky-300 font-mono-tabular"
+                over30: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-rose-900 border border-rose-300 font-mono-tabular",
+                under29: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-amber-900 border border-amber-300 font-mono-tabular",
+                all: "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-sky-900 border border-sky-300 font-mono-tabular"
             };
             const inactiveBadgeClass = "mt-2 inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-slate-800 border border-slate-300 font-mono-tabular";
+            const teamsBadgeIdMap = {
+                over30: "agingTeamsCountOver30",
+                under29: "agingTeamsCountUnder29",
+                all: "agingTeamsCountAll"
+            };
 
             document.querySelectorAll(".aging-range-btn").forEach((btn) => {
-                const days = Number(btn.dataset.agingDays);
-                const isActive = days === activeAgingDays;
-                btn.className = isActive ? activeCardClasses[days] : inactiveCardClasses[days];
+                const mode = btn.dataset.agingMode || "over30";
+                const isActive = mode === activeAgingMode;
+                btn.className = isActive ? activeCardClasses[mode] : inactiveCardClasses[mode];
                 btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-                const teamBadge = document.getElementById(`agingTeamsCount${days}`);
+                const teamBadge = document.getElementById(teamsBadgeIdMap[mode]);
                 if (teamBadge) {
-                    teamBadge.className = isActive ? activeBadgeClasses[days] : inactiveBadgeClass;
+                    teamBadge.className = isActive ? activeBadgeClasses[mode] : inactiveBadgeClass;
                 }
             });
 
-            agingCountColHeader.textContent = `งานเกิน ${activeAgingDays} วัน`;
+            const modeLabel = getAgingModeLabel(activeAgingMode);
+            agingCountColHeader.textContent = modeLabel;
 
-            // กรองเฉพาะงาน Scheduled + Processing ที่ค้างเกิน activeAgingDays วัน
-            const thresholdJobs = followupJobs.filter((j) => j.planDate && j.diffDays > activeAgingDays);
+            // กรองเฉพาะงาน Scheduled + Processing ตามช่วงเวลาที่เลือก
+            const thresholdJobs = followupJobs.filter((j) => matchAgingModeJob(j, activeAgingMode));
             const agingRegions = Array.from(new Set(thresholdJobs.map((j) => j.region).filter(Boolean))).sort();
             fillSelect(agingSummaryRegionFilter, "ทุกภูมิภาค (Region)", agingRegions);
 
@@ -2584,33 +2786,64 @@
                 return true;
             });
 
-            const allAgingTeams = buildTeamEntryList(scopedJobs);
+            // แยกทีมรีแลคออกมาเป็นรายทีมเหมือนของ BKK ในหัวข้อ ติดตามงานค้างเกินกำหนด
+            const allAgingTeams = buildTeamEntryList(scopedJobs, { splitAllTeams: true });
             const dropdownTeams = [...allAgingTeams].sort((a, b) => compareTeamFilterLabels(a.teamShort, b.teamShort));
+
+            const relaxTeams = dropdownTeams.filter((t) => t.isRelaxTeam);
+            const nonRelaxTeams = dropdownTeams.filter((t) => !t.isRelaxTeam);
 
             const prevSelect = agingSummaryFilterSelect.value;
             agingSummaryFilterSelect.replaceChildren();
-            const allOpt = document.createElement("option");
-            allOpt.value = "";
-            allOpt.textContent = `ทุกทีมช่าง (${dropdownTeams.length} ทีม)`;
-            agingSummaryFilterSelect.appendChild(allOpt);
-            dropdownTeams.forEach((t) => {
+
+            const scopeOptions = [
+                { value: "", label: `ทุกทีม (${dropdownTeams.length} ทีม)` },
+                { value: "__scope_relax__", label: `ทีมรีแลค (${relaxTeams.length} ทีม)` },
+                { value: "__scope_non_relax__", label: `ทุกทีม <ไม่มีรีแลค> (${nonRelaxTeams.length} ทีม)` }
+            ];
+            scopeOptions.forEach((item) => {
                 const opt = document.createElement("option");
-                opt.value = t.teamShort;
-                opt.textContent = `${t.teamShort} (${t.jobs.length})`;
+                opt.value = item.value;
+                opt.textContent = item.label;
                 agingSummaryFilterSelect.appendChild(opt);
             });
-            if (prevSelect && allAgingTeams.some((t) => t.teamShort === prevSelect)) {
+
+            if (dropdownTeams.length > 0) {
+                const teamGroup = document.createElement("optgroup");
+                teamGroup.label = "แยกตามรายทีม";
+                dropdownTeams.forEach((t) => {
+                    const opt = document.createElement("option");
+                    opt.value = t.teamShort;
+                    opt.textContent = `${t.teamShort} (${t.jobs.length})`;
+                    teamGroup.appendChild(opt);
+                });
+                agingSummaryFilterSelect.appendChild(teamGroup);
+            }
+
+            if (
+                prevSelect === "__scope_relax__" ||
+                prevSelect === "__scope_non_relax__" ||
+                (prevSelect && allAgingTeams.some((t) => t.teamShort === prevSelect))
+            ) {
                 agingSummaryFilterSelect.value = prevSelect;
             }
 
             const teamDropdownVal = agingSummaryFilterSelect.value;
             const visibleTeams = allAgingTeams.filter((t) => {
+                if (teamDropdownVal === "__scope_relax__") return Boolean(t.isRelaxTeam);
+                if (teamDropdownVal === "__scope_non_relax__") return !t.isRelaxTeam;
                 if (teamDropdownVal && t.teamShort !== teamDropdownVal) return false;
                 return true;
             });
 
             const visibleJobCount = visibleTeams.reduce((sum, t) => sum + t.jobs.length, 0);
-            agingSummaryTotalText.textContent = `รวมงานเกิน ${activeAgingDays} วัน: ${visibleJobCount.toLocaleString("th-TH")} งาน (${visibleTeams.length.toLocaleString("th-TH")} ทีม)`;
+            agingSummaryTotalText.textContent = `รวม${modeLabel}: ${visibleJobCount.toLocaleString("th-TH")} งาน (${visibleTeams.length.toLocaleString("th-TH")} ทีม)`;
+
+            function getSelectedJobsForTeam(teamEntry) {
+                const customSet = agingTeamSelectedRowIds.get(teamEntry.teamShort);
+                if (!customSet) return teamEntry.jobs;
+                return teamEntry.jobs.filter((j) => customSet.has(j.rowIndex));
+            }
 
             if (visibleTeams.length === 0) {
                 const tr = document.createElement("tr");
@@ -2618,7 +2851,7 @@
                 td.colSpan = 7;
                 td.className = "text-center py-8 text-xs text-slate-500";
                 td.textContent = thresholdJobs.length === 0
-                    ? `ไม่มีทีมช่างที่มีงาน Scheduled + Processing ค้างเกิน ${activeAgingDays} วัน`
+                    ? `ไม่มีทีมช่างในหมวด "${modeLabel}"`
                     : "ไม่พบข้อมูลทีมหรือใบงานที่ตรงกับคำค้นหาในหัวข้อนี้";
                 tr.appendChild(td);
                 agingSummaryBody.appendChild(tr);
@@ -2626,17 +2859,46 @@
                 const frag = document.createDocumentFragment();
                 visibleTeams.forEach((t) => {
                     const tr = document.createElement("tr");
-                    const isSelected = selectedTeamKey === t.teamShort;
+                    const isSelected = selectedTeamKey === t.teamShort && selectedTeamFilterMode === "short";
+                    const isExpanded = expandedAgingTeams.has(t.teamShort);
+
+                    // ปุ่ม Drop Down ข้างหน้าชื่อทีม เพื่อขยายดูรายการงานของทีมนี้
+                    const expandBtn = document.createElement("button");
+                    expandBtn.type = "button";
+                    expandBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+                    expandBtn.title = isExpanded ? "ซ่อนรายการงานของทีมนี้" : `เปิดดูรายการงานของทีมนี้ (${t.jobs.length} งาน)`;
+                    expandBtn.className = isExpanded
+                        ? "inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-100 text-blue-900 border border-blue-300 hover:bg-blue-200 shrink-0 cursor-pointer transition-colors"
+                        : "inline-flex items-center justify-center w-6 h-6 rounded-md bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 shrink-0 cursor-pointer transition-colors";
+                    expandBtn.innerHTML = isExpanded
+                        ? `<svg width="14" height="14" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`
+                        : `<svg width="14" height="14" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+                    expandBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        if (expandedAgingTeams.has(t.teamShort)) {
+                            expandedAgingTeams.delete(t.teamShort);
+                        } else {
+                            expandedAgingTeams.add(t.teamShort);
+                            if (!agingTeamSelectedRowIds.has(t.teamShort)) {
+                                agingTeamSelectedRowIds.set(t.teamShort, new Set(t.jobs.map((j) => j.rowIndex)));
+                            }
+                        }
+                        renderAgingSummary(followupJobs);
+                    });
+
                     const { tdTeam, isEveningOnly, isWnpSplit } = createTeamCellContent(t, isSelected, () => {
-                        selectedTeamKey = selectedTeamKey === t.teamShort ? "" : t.teamShort;
-                        teamSummaryFilterSelect.value = selectedTeamKey;
+                        const isSame = selectedTeamKey === t.teamShort && selectedTeamFilterMode === "short";
+                        selectedTeamKey = isSame ? "" : t.teamShort;
+                        selectedTeamFilterMode = isSame ? "group" : "short";
+                        teamSummaryFilterSelect.value = "";
                         syncTeamScopeWithSelectedKey();
                         if (selectedTeamKey && agingSummaryRegionFilter.value) {
                             regionFilter.value = agingSummaryRegionFilter.value;
                         }
+                        currentTablePage = 1;
                         activeBucket = "followup";
                         updateAllViews();
-                    });
+                    }, expandBtn);
 
                     if (isSelected) {
                         tr.className = "bg-blue-50/70 transition-colors";
@@ -2655,9 +2917,28 @@
                     tdReg.textContent = Array.from(t.regions).join(", ") || "-";
                     tr.appendChild(tdReg);
 
+                    // จำนวนงานของทีม (กดขยายดูงานของทีมได้เช่นกัน)
                     const tdTotal = document.createElement("td");
-                    tdTotal.className = "px-4 py-2.5 text-right font-bold text-red-600 font-mono-tabular whitespace-nowrap";
-                    tdTotal.textContent = String(t.jobs.length);
+                    tdTotal.className = "px-4 py-2.5 text-right font-mono-tabular whitespace-nowrap";
+                    const countExpandBtn = document.createElement("button");
+                    countExpandBtn.type = "button";
+                    countExpandBtn.className = isExpanded
+                        ? "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md bg-rose-100 text-rose-800 border border-rose-300 hover:bg-rose-200 cursor-pointer transition-colors"
+                        : "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md text-red-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 cursor-pointer transition-colors";
+                    countExpandBtn.textContent = `${t.jobs.length} ${isExpanded ? "▴" : "▾"}`;
+                    countExpandBtn.title = "คลิกเพื่อดูรายละเอียดงานในทีมนี้";
+                    countExpandBtn.addEventListener("click", () => {
+                        if (expandedAgingTeams.has(t.teamShort)) {
+                            expandedAgingTeams.delete(t.teamShort);
+                        } else {
+                            expandedAgingTeams.add(t.teamShort);
+                            if (!agingTeamSelectedRowIds.has(t.teamShort)) {
+                                agingTeamSelectedRowIds.set(t.teamShort, new Set(t.jobs.map((j) => j.rowIndex)));
+                            }
+                        }
+                        renderAgingSummary(followupJobs);
+                    });
+                    tdTotal.appendChild(countExpandBtn);
                     tr.appendChild(tdTotal);
 
                     const tdProc = document.createElement("td");
@@ -2679,18 +2960,292 @@
 
                     const tdAction = document.createElement("td");
                     tdAction.className = "px-4 py-2.5 text-right whitespace-nowrap";
+                    const actionBtnWrap = document.createElement("div");
+                    actionBtnWrap.className = "inline-flex items-center gap-1.5";
+
+                    const toggleJobsBtn = document.createElement("button");
+                    toggleJobsBtn.type = "button";
+                    toggleJobsBtn.className = isExpanded
+                        ? "px-2.5 py-1 text-xs font-semibold text-indigo-900 bg-indigo-100 border border-indigo-300 hover:bg-indigo-200 rounded-md cursor-pointer transition-colors"
+                        : "px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-md cursor-pointer transition-colors";
+                    toggleJobsBtn.textContent = isExpanded ? "ซ่อนงาน ▴" : `ดูงาน (${t.jobs.length}) ▾`;
+                    toggleJobsBtn.addEventListener("click", () => {
+                        if (expandedAgingTeams.has(t.teamShort)) {
+                            expandedAgingTeams.delete(t.teamShort);
+                        } else {
+                            expandedAgingTeams.add(t.teamShort);
+                            if (!agingTeamSelectedRowIds.has(t.teamShort)) {
+                                agingTeamSelectedRowIds.set(t.teamShort, new Set(t.jobs.map((j) => j.rowIndex)));
+                            }
+                        }
+                        renderAgingSummary(followupJobs);
+                    });
+
+                    const selectedCountForTeam = getSelectedJobsForTeam(t).length;
+                    const hasCustomSubset = agingTeamSelectedRowIds.has(t.teamShort) && selectedCountForTeam !== t.jobs.length;
                     const copyBtn = document.createElement("button");
                     copyBtn.type = "button";
                     copyBtn.className = "px-2.5 py-1 text-xs font-medium text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-md cursor-pointer transition-colors";
-                    copyBtn.textContent = "คัดลอกตามทีม";
+                    copyBtn.textContent = hasCustomSubset
+                        ? `คัดลอกตามทีม (${selectedCountForTeam}/${t.jobs.length})`
+                        : "คัดลอกตามทีม";
                     copyBtn.addEventListener("click", () => {
-                        const { htmlTable, plainTsv } = buildFollowupTablePayload(t.jobs, { agingMode: true });
+                        const jobsToCopy = getSelectedJobsForTeam(t);
+                        if (jobsToCopy.length === 0) {
+                            showToast("กรุณาเลือกงานที่ต้องการตามอย่างน้อย 1 รายการก่อนคัดลอก");
+                            return;
+                        }
+                        const { htmlTable, plainTsv } = buildFollowupTablePayload(jobsToCopy, { agingMode: true });
                         copyRichTable(htmlTable, plainTsv);
                     });
-                    tdAction.appendChild(copyBtn);
+
+                    actionBtnWrap.appendChild(toggleJobsBtn);
+                    actionBtnWrap.appendChild(copyBtn);
+                    tdAction.appendChild(actionBtnWrap);
                     tr.appendChild(tdAction);
 
                     frag.appendChild(tr);
+
+                    // แถวรายละเอียดงานย่อยของทีมนี้ (แสดงเมื่อกด Drop Down / ดูงาน)
+                    if (isExpanded) {
+                        if (!agingTeamSelectedRowIds.has(t.teamShort)) {
+                            agingTeamSelectedRowIds.set(t.teamShort, new Set(t.jobs.map((j) => j.rowIndex)));
+                        }
+                        const selectedSet = agingTeamSelectedRowIds.get(t.teamShort);
+
+                        const sortedTeamJobs = [...t.jobs]
+                            .sort((a, b) => {
+                                if (a.planDate && b.planDate) return a.planDate - b.planDate;
+                                return a.rowIndex - b.rowIndex;
+                            });
+
+                        const detailTr = document.createElement("tr");
+                        detailTr.className = "bg-slate-50";
+                        const detailTd = document.createElement("td");
+                        detailTd.colSpan = 7;
+                        detailTd.className = "px-6 py-4 border-b border-slate-200";
+
+                        const panel = document.createElement("div");
+                        panel.className = "bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs";
+
+                        // แถบควบคุมด้านบนของงานย่อยในทีม
+                        const panelHeader = document.createElement("div");
+                        panelHeader.className = "px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs";
+
+                        const leftCtrl = document.createElement("div");
+                        leftCtrl.className = "flex flex-wrap items-center gap-2";
+
+                        const selectedInTeamCount = t.jobs.filter((j) => selectedSet.has(j.rowIndex)).length;
+                        const summaryBadge = document.createElement("span");
+                        summaryBadge.className = "font-bold text-slate-800 font-mono-tabular";
+                        summaryBadge.textContent = `เลือกตามงาน ${selectedInTeamCount} / ${t.jobs.length} งาน`;
+
+                        const selectAllBtn = document.createElement("button");
+                        selectAllBtn.type = "button";
+                        selectAllBtn.className = "px-2.5 py-1 text-xs font-medium text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-md cursor-pointer transition-colors";
+                        selectAllBtn.textContent = "เลือกตามทั้งหมด";
+                        selectAllBtn.addEventListener("click", () => {
+                            sortedTeamJobs.forEach((j) => selectedSet.add(j.rowIndex));
+                            renderAgingSummary(followupJobs);
+                        });
+
+                        const clearAllSelBtn = document.createElement("button");
+                        clearAllSelBtn.type = "button";
+                        clearAllSelBtn.className = "px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-md cursor-pointer transition-colors";
+                        clearAllSelBtn.textContent = "ไม่เลือกทั้งหมด";
+                        clearAllSelBtn.addEventListener("click", () => {
+                            sortedTeamJobs.forEach((j) => selectedSet.delete(j.rowIndex));
+                            renderAgingSummary(followupJobs);
+                        });
+
+                        leftCtrl.appendChild(summaryBadge);
+                        leftCtrl.appendChild(selectAllBtn);
+                        leftCtrl.appendChild(clearAllSelBtn);
+
+                        const rightCtrl = document.createElement("div");
+                        rightCtrl.className = "flex items-center gap-2";
+
+                        const copySelectedBtn = document.createElement("button");
+                        copySelectedBtn.type = "button";
+                        copySelectedBtn.className = "px-3 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-md cursor-pointer transition-colors";
+                        copySelectedBtn.textContent = `คัดลอกเฉพาะงานที่เลือก (${selectedInTeamCount})`;
+                        copySelectedBtn.addEventListener("click", () => {
+                            const chosenJobs = t.jobs.filter((j) => selectedSet.has(j.rowIndex));
+                            if (chosenJobs.length === 0) {
+                                showToast("กรุณาเลือกงานอย่างน้อย 1 รายการก่อนคัดลอก");
+                                return;
+                            }
+                            const { htmlTable, plainTsv } = buildFollowupTablePayload(chosenJobs, { agingMode: true });
+                            copyRichTable(htmlTable, plainTsv);
+                        });
+                        rightCtrl.appendChild(copySelectedBtn);
+
+                        panelHeader.appendChild(leftCtrl);
+                        panelHeader.appendChild(rightCtrl);
+                        panel.appendChild(panelHeader);
+
+                        // ตารางย่อยแสดงใบงานทั้งหมดของทีม พร้อม Drop Down ข้างหน้างานให้เลือกว่าจะตามงานตัวไหน
+                        const subTableWrap = document.createElement("div");
+                        subTableWrap.className = "overflow-x-auto max-h-[300px]";
+                        const subTable = document.createElement("table");
+                        subTable.className = "w-full text-left border-collapse text-xs";
+
+                        const subHead = document.createElement("thead");
+                        subHead.className = "sticky top-0 bg-slate-50 border-b border-slate-200 text-slate-600 font-bold";
+                        subHead.innerHTML = `
+                            <tr>
+                                <th class="px-3 py-2 whitespace-nowrap text-center w-24">เลือกตามงาน</th>
+                                <th class="px-3 py-2 whitespace-nowrap">Request No. / Access</th>
+                                <th class="px-3 py-2 whitespace-nowrap">Task / Processing</th>
+                                <th class="px-3 py-2 whitespace-nowrap">อาการ / Title</th>
+                                <th class="px-3 py-2 whitespace-nowrap">ช่างผู้รับผิดชอบ / เบอร์</th>
+                                <th class="px-3 py-2 whitespace-nowrap">วันนัดหมาย / ค้าง</th>
+                                <th class="px-3 py-2 whitespace-nowrap text-right">จัดการ</th>
+                            </tr>
+                        `;
+                        subTable.appendChild(subHead);
+
+                        const subBody = document.createElement("tbody");
+                        subBody.className = "divide-y divide-slate-100";
+
+                        if (sortedTeamJobs.length === 0) {
+                            const emptyRow = document.createElement("tr");
+                            const emptyCell = document.createElement("td");
+                            emptyCell.colSpan = 7;
+                            emptyCell.className = "text-center py-6 text-slate-500";
+                            emptyCell.textContent = "ไม่มีรายการงานตามสถานะที่เลือกในทีมนี้";
+                            emptyRow.appendChild(emptyCell);
+                            subBody.appendChild(emptyRow);
+                        } else {
+                            sortedTeamJobs.forEach((job) => {
+                                const isChecked = selectedSet.has(job.rowIndex);
+                                const jTr = document.createElement("tr");
+                                jTr.className = isChecked
+                                    ? "hover:bg-blue-50/40 transition-colors"
+                                    : "bg-slate-50/50 opacity-60 hover:opacity-100 transition-all";
+
+                                // คอลัมน์ 1: Drop Down ข้างหน้างานเท่านั้น (ไม่แสดงข้อความ)
+                                const jTdChoice = document.createElement("td");
+                                jTdChoice.className = "px-3 py-2 whitespace-nowrap text-center";
+
+                                const jDropdown = document.createElement("select");
+                                jDropdown.ariaLabel = `ตัวเลือกติดตามงาน ${job.requestNo || job.accessNumber}`;
+                                jDropdown.className = isChecked
+                                    ? "h-7 w-14 px-2 text-xs font-bold text-center rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600"
+                                    : "h-7 w-14 px-2 text-xs font-bold text-center rounded-md bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600";
+                                [
+                                    { val: "follow", label: "✓" },
+                                    { val: "skip", label: "✕" }
+                                ].forEach((optData) => {
+                                    const opt = document.createElement("option");
+                                    opt.value = optData.val;
+                                    opt.textContent = optData.label;
+                                    if ((optData.val === "follow") === isChecked) opt.selected = true;
+                                    jDropdown.appendChild(opt);
+                                });
+
+                                jDropdown.addEventListener("change", () => {
+                                    if (jDropdown.value === "follow") selectedSet.add(job.rowIndex);
+                                    else selectedSet.delete(job.rowIndex);
+                                    renderAgingSummary(followupJobs);
+                                });
+
+                                jTdChoice.appendChild(jDropdown);
+                                jTr.appendChild(jTdChoice);
+
+                                // คอลัมน์ 2: Request No. / Access
+                                const jTdReq = document.createElement("td");
+                                jTdReq.className = "px-3 py-2 whitespace-nowrap font-mono-tabular";
+                                const jReqBtn = document.createElement("button");
+                                jReqBtn.type = "button";
+                                jReqBtn.className = "font-semibold text-blue-700 hover:underline cursor-pointer";
+                                jReqBtn.textContent = job.requestNo || "-";
+                                jReqBtn.title = "คลิกเพื่อคัดลอก Request No.";
+                                jReqBtn.addEventListener("click", () => job.requestNo && copyPlainText(job.requestNo));
+                                const jAccDiv = document.createElement("div");
+                                jAccDiv.className = "text-slate-500 mt-0.5";
+                                jAccDiv.textContent = job.accessNumber || "-";
+                                jTdReq.appendChild(jReqBtn);
+                                jTdReq.appendChild(jAccDiv);
+                                jTr.appendChild(jTdReq);
+
+                                // คอลัมน์ 3: Task / Processing
+                                const jTdStat = document.createElement("td");
+                                jTdStat.className = "px-3 py-2 whitespace-nowrap";
+                                const jTask = document.createElement("div");
+                                const isSubSchedProc = job.statusGroup === "scheduled_processing";
+                                jTask.className = isSubSchedProc
+                                    ? "font-semibold text-amber-700"
+                                    : "font-semibold text-slate-800";
+                                jTask.textContent = isSubSchedProc ? "Scheduled + Processing" : (job.taskStatus || "-");
+                                const jProc = document.createElement("div");
+                                jProc.className = "text-slate-500 mt-0.5";
+                                jProc.textContent = job.processingStatus || "-";
+                                jTdStat.appendChild(jTask);
+                                jTdStat.appendChild(jProc);
+                                jTr.appendChild(jTdStat);
+
+                                // คอลัมน์ 4: Title
+                                const jTdTitle = document.createElement("td");
+                                jTdTitle.className = "px-3 py-2 max-w-[240px] truncate text-slate-700";
+                                jTdTitle.textContent = job.title || "-";
+                                jTdTitle.title = job.title || "";
+                                jTr.appendChild(jTdTitle);
+
+                                // คอลัมน์ 5: Engineer / Phone
+                                const jTdEng = document.createElement("td");
+                                jTdEng.className = "px-3 py-2 max-w-[200px]";
+                                const jEngDiv = document.createElement("div");
+                                jEngDiv.className = "font-medium text-slate-900 truncate";
+                                jEngDiv.textContent = job.fieldEngineer || "-";
+                                jEngDiv.title = job.fieldEngineer || "";
+                                jTdEng.appendChild(jEngDiv);
+                                if (job.phone) {
+                                    const jPhoneLink = document.createElement("a");
+                                    jPhoneLink.href = `tel:${job.phone}`;
+                                    jPhoneLink.className = "text-blue-600 hover:underline font-mono-tabular mt-0.5 inline-block";
+                                    jPhoneLink.textContent = job.phone;
+                                    jTdEng.appendChild(jPhoneLink);
+                                }
+                                jTr.appendChild(jTdEng);
+
+                                // คอลัมน์ 6: Plan Date / DiffDays
+                                const jTdPlan = document.createElement("td");
+                                jTdPlan.className = "px-3 py-2 whitespace-nowrap font-mono-tabular";
+                                const jDateDiv = document.createElement("div");
+                                jDateDiv.className = "text-slate-800";
+                                jDateDiv.textContent = job.planThaiDateOnly || job.planDisplay || "-";
+                                const jDiffDiv = document.createElement("div");
+                                jDiffDiv.className = job.diffDays >= 30
+                                    ? "font-bold text-red-600 mt-0.5"
+                                    : "font-semibold text-amber-700 mt-0.5";
+                                jDiffDiv.textContent = job.planDate ? `ค้าง ${job.diffDays} วัน` : "ไม่ระบุวันนัด";
+                                jTdPlan.appendChild(jDateDiv);
+                                jTdPlan.appendChild(jDiffDiv);
+                                jTr.appendChild(jTdPlan);
+
+                                // คอลัมน์ 7: จัดการ
+                                const jTdAct = document.createElement("td");
+                                jTdAct.className = "px-3 py-2 whitespace-nowrap text-right";
+                                const jDetailBtn = document.createElement("button");
+                                jDetailBtn.type = "button";
+                                jDetailBtn.className = "px-2 py-1 text-xs font-medium text-sky-900 bg-sky-50 border border-sky-200 hover:bg-sky-100 rounded-md cursor-pointer transition-colors";
+                                jDetailBtn.textContent = "ดูข้อมูล";
+                                jDetailBtn.addEventListener("click", () => openJobModal(job));
+                                jTdAct.appendChild(jDetailBtn);
+                                jTr.appendChild(jTdAct);
+
+                                subBody.appendChild(jTr);
+                            });
+                        }
+
+                        subTable.appendChild(subBody);
+                        subTableWrap.appendChild(subTable);
+                        panel.appendChild(subTableWrap);
+                        detailTd.appendChild(panel);
+                        detailTr.appendChild(detailTd);
+                        frag.appendChild(detailTr);
+                    }
                 });
                 agingSummaryBody.appendChild(frag);
             }
@@ -2719,7 +3274,12 @@
                 if (teamScopeVal === "relax" && !job.isRelaxTeam) return false;
                 if (teamScopeVal === "other" && job.isRelaxTeam) return false;
 
-                if (selectedTeamKey && job.contractTeamGroup !== selectedTeamKey) return false;
+                if (selectedTeamKey) {
+                    const teamMatch = selectedTeamFilterMode === "short"
+                        ? job.contractTeamShort === selectedTeamKey
+                        : job.contractTeamGroup === selectedTeamKey;
+                    if (!teamMatch) return false;
+                }
                 if (regionVal && job.region !== regionVal) return false;
                 if (ownerVal && job.productOwner !== ownerVal) return false;
                 if (tableLosOnly && !isLosTitleJob(job)) return false;
@@ -2837,6 +3397,68 @@
             paginationControls.appendChild(frag);
         }
 
+        function analyzeDuplicateRequestAccess(jobs) {
+            const groupMap = new Map();
+            jobs.forEach((job) => {
+                const reqNorm = normalizeMatchText(job.requestNo);
+                const accNorm = normalizeMatchText(job.accessNumber);
+                if (!reqNorm && !accNorm) return;
+                const key = reqNorm ? `req:${reqNorm}` : `acc:${accNorm}`;
+                if (!groupMap.has(key)) {
+                    groupMap.set(key, {
+                        key,
+                        requestNo: job.requestNo || "-",
+                        accessNumber: job.accessNumber || "-",
+                        items: []
+                    });
+                }
+                const g = groupMap.get(key);
+                if (g.accessNumber === "-" && job.accessNumber) {
+                    g.accessNumber = job.accessNumber;
+                }
+                g.items.push(job);
+            });
+
+            const dupGroups = Array.from(groupMap.values())
+                .filter((g) => g.items.length > 1)
+                .sort((a, b) => {
+                    if (b.items.length !== a.items.length) return b.items.length - a.items.length;
+                    return String(a.requestNo).localeCompare(String(b.requestNo));
+                });
+
+            const duplicateExtraCount = dupGroups.reduce((sum, g) => sum + (g.items.length - 1), 0);
+            const duplicateTotalRows = dupGroups.reduce((sum, g) => sum + g.items.length, 0);
+            return {
+                dupGroups,
+                duplicateExtraCount,
+                duplicateTotalRows
+            };
+        }
+
+        function updateDuplicateCounterUI(allFiltered) {
+            if (!allFiltered || allFiltered.length === 0) {
+                currentDuplicateGroups = [];
+                duplicateCountBtn.classList.add("hidden");
+                duplicateCountBtn.textContent = "";
+                return;
+            }
+            const { dupGroups, duplicateExtraCount, duplicateTotalRows } = analyzeDuplicateRequestAccess(allFiltered);
+            currentDuplicateGroups = dupGroups;
+            duplicateCountBtn.classList.remove("hidden");
+
+            if (duplicateExtraCount > 0) {
+                duplicateCountBtn.disabled = false;
+                duplicateCountBtn.className = "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 cursor-pointer transition-colors";
+                duplicateCountBtn.textContent = `/ ซ้ำ ${duplicateExtraCount.toLocaleString("th-TH")} ตัว`;
+                duplicateCountBtn.title = `คลิกเพื่อดูรายการ Request No. / Access ที่ซ้ำกัน (${dupGroups.length} ชุด, รวม ${duplicateTotalRows} แถว)`;
+            } else {
+                duplicateCountBtn.disabled = true;
+                duplicateCountBtn.className = "inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium text-slate-500 cursor-default";
+                duplicateCountBtn.textContent = "/ ซ้ำ 0 ตัว";
+                duplicateCountBtn.title = "ไม่พบ Request No. / Access ที่ซ้ำกันในรายการที่กรองอยู่";
+            }
+        }
+
         function renderEmptyTable(title, subtitle) {
             tableBody.replaceChildren();
             const tr = document.createElement("tr");
@@ -2858,6 +3480,7 @@
             tableBody.appendChild(tr);
 
             document.getElementById("rowCount").textContent = "ทั้งหมด 0 รายการ";
+            updateDuplicateCounterUI([]);
             renderPaginationControls(0, 1, 1, 0, 0);
         }
 
@@ -2865,7 +3488,7 @@
             updateTablePageSizeUI();
             updateLosFilterButtonsUI();
 
-            const { pageItems, total, totalPages, page, startIdx } = getPaginatedTableJobs();
+            const { allFiltered, pageItems, total, totalPages, page, startIdx } = getPaginatedTableJobs();
             const titleMap = {
                 followup: "ตารางงานที่ต้องตามปิด (Task Status ยังไม่ Completed และเลยวันที่อ้างอิงตัดรอบแล้ว)",
                 completed_new: "ตารางงาน Completed + New (งานที่ปิดแล้วและงานที่ยังไม่เลยวันตัดรอบ)",
@@ -2877,6 +3500,8 @@
                 renderEmptyTable("ไม่พบใบงานตามเงื่อนไขที่เลือก", "ลองเปลี่ยนแท็บสถานะ ล้างตัวกรองทีม หรือปรับคำค้นหา");
                 return;
             }
+
+            updateDuplicateCounterUI(allFiltered);
 
             tableBody.replaceChildren();
             const frag = document.createDocumentFragment();
@@ -2953,11 +3578,11 @@
                 const tdStat = document.createElement("td");
                 tdStat.className = "px-3 py-3 whitespace-nowrap";
                 const taskLine = document.createElement("div");
-                const isProc = job.taskStatus.toLowerCase() === "processing";
-                taskLine.className = isProc
+                const isSchedProc = job.statusGroup === "scheduled_processing";
+                taskLine.className = isSchedProc
                     ? "text-xs font-semibold text-amber-700"
                     : "text-xs font-semibold text-slate-800";
-                taskLine.textContent = job.taskStatus || "-";
+                taskLine.textContent = isSchedProc ? "Scheduled + Processing" : (job.taskStatus || "-");
 
                 const procLine = document.createElement("div");
                 procLine.className = "text-xs text-slate-500 mt-0.5";
@@ -3148,17 +3773,17 @@
                 "- กรณีหน่วยงานตรวจสอบไม่พบการปิดงานภายในSlot และภายในวัน หลังจากการ Onlineของลูกค้า  โดยที่ไม่มีแจ้งกลับมาถึงสาเหตุที่ปิดงานไม่ได้จะมีการปรับตามนโยบายบริษัทฯ อ้างอิง Re-Deploy I1-25650605"
             ];
 
-            const bannerStyle = "border:1px solid #1e3a8a;background-color:#1e3a8a;color:#ffffff;padding:10px 12px;font-weight:700;font-size:13px;text-align:left;vertical-align:middle;";
+            const bannerStyle = "border:1px solid #fca5a5;background-color:#fef2f2;color:#dc2626;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.45;text-align:left;vertical-align:middle;";
             const thStyle = "border:1px solid #94a3b8;background-color:#dbeafe;color:#1e293b;padding:8px 12px;font-weight:700;font-size:12px;text-align:left;vertical-align:middle;white-space:nowrap;";
             const slotStyle = "border:1px solid #94a3b8;background-color:#fef3c7;color:#92400e;padding:7px 12px;font-weight:700;font-size:12.5px;text-align:left;vertical-align:middle;";
-            const footerStyle = "border:1px solid #cbd5e1;background-color:#f1f5f9;color:#334155;padding:6px 12px;font-size:12px;text-align:left;vertical-align:middle;";
+            const footerStyle = "border:1px solid #fca5a5;background-color:#fff5f5;color:#dc2626;padding:7px 12px;font-weight:700;font-size:14px;line-height:1.45;text-align:left;vertical-align:middle;";
 
             const htmlRows = [];
             const lineSections = [headText, ""];
 
-            // 1. แถวหัวข้อใหญ่บนสุด (ผสานเต็มความกว้างตาราง และใช้ <td> ทั้งหมดเพื่อไม่ให้ Teams/Outlook ดันหัวคอลัมน์ขึ้นเหนือแถวนี้)
+            // 1. แถวหัวข้อใหญ่บนสุด (ผสานเต็มความกว้างตาราง และเน้นสีตัวอักษร/ขนาดเด่นชัดทั้งใน Teams และ Excel)
             htmlRows.push(
-                `<tr><td colspan="${colCount}" style="${bannerStyle}">${escapeHtml(headText)}</td></tr>`
+                `<tr><td colspan="${colCount}" style="${bannerStyle}"><strong style="color:#dc2626;font-size:15px;font-weight:700;">${escapeHtml(headText)}</strong></td></tr>`
             );
 
             // 2. แถวหัวคอลัมน์ (วางถัดลงมาใต้ข้อความเน้นย้ำ)
@@ -3262,11 +3887,11 @@
                 });
             }
 
-            // 4. แถวหมายเหตุด้านล่าง (คงข้อความเดิมครบถ้วน)
+            // 4. แถวหมายเหตุด้านล่าง (เน้นสีตัวอักษร/ขนาดให้เห็นเด่นชัด)
             lineSections.push("━━━━━━━━━━━━━━");
             footerLines.forEach((line) => {
                 htmlRows.push(
-                    `<tr><td colspan="${colCount}" style="${footerStyle}">${escapeHtml(line)}</td></tr>`
+                    `<tr><td colspan="${colCount}" style="${footerStyle}"><strong style="color:#dc2626;font-size:14px;font-weight:700;">${escapeHtml(line)}</strong></td></tr>`
                 );
                 lineSections.push(line);
             });
@@ -3344,6 +3969,178 @@
             }
         });
 
+        function renderDuplicateModalList() {
+            duplicateModalContent.replaceChildren();
+            const keyword = duplicateModalSearchInput.value.trim().toLowerCase();
+
+            const filteredGroups = currentDuplicateGroups.filter((g) => {
+                if (!keyword) return true;
+                const haystack = [
+                    g.requestNo,
+                    g.accessNumber,
+                    ...g.items.map((j) => [j.contractTeamShort, j.contractTeamRaw, j.fieldEngineer, j.taskStatus, j.processingStatus, j.title].join(" "))
+                ].join(" ").toLowerCase();
+                return haystack.includes(keyword);
+            });
+
+            const totalExtra = currentDuplicateGroups.reduce((s, g) => s + (g.items.length - 1), 0);
+            const totalRows = currentDuplicateGroups.reduce((s, g) => s + g.items.length, 0);
+            duplicateModalSubtitle.textContent = `ซ้ำทั้งหมด ${totalExtra.toLocaleString("th-TH")} ตัว (${currentDuplicateGroups.length.toLocaleString("th-TH")} Request No. / Access รวม ${totalRows.toLocaleString("th-TH")} แถว)`;
+
+            if (filteredGroups.length === 0) {
+                const emptyDiv = document.createElement("div");
+                emptyDiv.className = "text-center py-10 text-slate-500 text-xs";
+                emptyDiv.textContent = currentDuplicateGroups.length === 0
+                    ? "ไม่พบ Request No. / Access ที่ซ้ำกันในรายการที่แสดง"
+                    : "ไม่พบรายการซ้ำที่ตรงกับคำค้นหา";
+                duplicateModalContent.appendChild(emptyDiv);
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            filteredGroups.forEach((g) => {
+                const card = document.createElement("div");
+                card.className = "border border-slate-200 rounded-xl overflow-hidden bg-white";
+
+                const cardHead = document.createElement("div");
+                cardHead.className = "px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2";
+
+                const leftHead = document.createElement("div");
+                leftHead.className = "flex flex-wrap items-center gap-2";
+
+                const reqBadge = document.createElement("button");
+                reqBadge.type = "button";
+                reqBadge.className = "px-2 py-0.5 text-xs font-bold text-blue-900 bg-blue-100 border border-blue-300 hover:bg-blue-200 rounded font-mono-tabular cursor-pointer transition-colors";
+                reqBadge.textContent = g.requestNo;
+                reqBadge.title = "คลิกเพื่อคัดลอก Request No.";
+                reqBadge.addEventListener("click", () => g.requestNo && g.requestNo !== "-" && copyPlainText(g.requestNo));
+
+                const accSpan = document.createElement("span");
+                accSpan.className = "text-xs text-slate-600 font-mono-tabular";
+                accSpan.textContent = `Access: ${g.accessNumber}`;
+
+                const dupBadge = document.createElement("span");
+                dupBadge.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-900 border border-rose-300 font-mono-tabular";
+                dupBadge.textContent = `ปรากฏ ${g.items.length} แถว (ซ้ำเกิน ${g.items.length - 1})`;
+
+                leftHead.appendChild(reqBadge);
+                leftHead.appendChild(accSpan);
+                leftHead.appendChild(dupBadge);
+
+                const filterTableBtn = document.createElement("button");
+                filterTableBtn.type = "button";
+                filterTableBtn.className = "px-2.5 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-md cursor-pointer transition-colors";
+                filterTableBtn.textContent = "กรองดูในตาราง";
+                filterTableBtn.addEventListener("click", () => {
+                    tableSearchInput.value = g.requestNo !== "-" ? g.requestNo : g.accessNumber;
+                    currentTablePage = 1;
+                    duplicateModal.classList.add("hidden");
+                    renderWorkOrderTable();
+                    document.getElementById("workorder-table-section").scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+
+                cardHead.appendChild(leftHead);
+                cardHead.appendChild(filterTableBtn);
+                card.appendChild(cardHead);
+
+                const tblWrap = document.createElement("div");
+                tblWrap.className = "overflow-x-auto";
+                const tbl = document.createElement("table");
+                tbl.className = "w-full text-left border-collapse text-xs";
+                tbl.innerHTML = `
+                    <thead class="bg-slate-100 border-b border-slate-200 text-slate-600 font-bold">
+                        <tr>
+                            <th class="px-3 py-2 whitespace-nowrap text-center">#</th>
+                            <th class="px-3 py-2 whitespace-nowrap">Task / Processing</th>
+                            <th class="px-3 py-2 whitespace-nowrap">Product / Region</th>
+                            <th class="px-3 py-2 whitespace-nowrap">ทีมช่าง (Contract Team)</th>
+                            <th class="px-3 py-2 whitespace-nowrap">ช่างผู้รับผิดชอบ</th>
+                            <th class="px-3 py-2 whitespace-nowrap">เวลานัดหมาย</th>
+                            <th class="px-3 py-2 whitespace-nowrap text-right">จัดการ</th>
+                        </tr>
+                    </thead>
+                `;
+                const tbody = document.createElement("tbody");
+                tbody.className = "divide-y divide-slate-100";
+
+                g.items.forEach((job, idx) => {
+                    const rTr = document.createElement("tr");
+                    rTr.className = "hover:bg-slate-50 transition-colors";
+
+                    const tdN = document.createElement("td");
+                    tdN.className = "px-3 py-2 text-center font-mono-tabular text-slate-500 whitespace-nowrap";
+                    tdN.textContent = `${idx + 1}`;
+                    rTr.appendChild(tdN);
+
+                    const tdSt = document.createElement("td");
+                    tdSt.className = "px-3 py-2 whitespace-nowrap";
+                    tdSt.innerHTML = `<div class="font-semibold text-slate-800">${escapeHtml(job.taskStatus || "-")}</div><div class="text-slate-500">${escapeHtml(job.processingStatus || "-")}</div>`;
+                    rTr.appendChild(tdSt);
+
+                    const tdPr = document.createElement("td");
+                    tdPr.className = "px-3 py-2 whitespace-nowrap font-mono-tabular";
+                    tdPr.innerHTML = `<div class="font-semibold text-slate-800">${escapeHtml(job.productOwner || "-")}</div><div class="text-slate-500">${escapeHtml(job.region || "-")}</div>`;
+                    rTr.appendChild(tdPr);
+
+                    const tdTm = document.createElement("td");
+                    tdTm.className = "px-3 py-2 max-w-[230px] truncate text-slate-700";
+                    tdTm.textContent = job.contractTeamRaw || job.contractTeamShort || "-";
+                    tdTm.title = job.contractTeamRaw || job.contractTeamShort || "";
+                    rTr.appendChild(tdTm);
+
+                    const tdEn = document.createElement("td");
+                    tdEn.className = "px-3 py-2 max-w-[180px] truncate text-slate-700";
+                    tdEn.textContent = job.fieldEngineer || "-";
+                    tdEn.title = job.fieldEngineer || "";
+                    rTr.appendChild(tdEn);
+
+                    const tdPl = document.createElement("td");
+                    tdPl.className = "px-3 py-2 whitespace-nowrap font-mono-tabular text-slate-700";
+                    tdPl.textContent = job.planDisplay || "-";
+                    rTr.appendChild(tdPl);
+
+                    const tdAc = document.createElement("td");
+                    tdAc.className = "px-3 py-2 whitespace-nowrap text-right";
+                    const vBtn = document.createElement("button");
+                    vBtn.type = "button";
+                    vBtn.className = "px-2 py-0.5 text-xs font-medium text-sky-900 bg-sky-50 border border-sky-200 hover:bg-sky-100 rounded cursor-pointer transition-colors";
+                    vBtn.textContent = "ดูข้อมูล";
+                    vBtn.addEventListener("click", () => {
+                        duplicateModal.classList.add("hidden");
+                        openJobModal(job);
+                    });
+                    tdAc.appendChild(vBtn);
+                    rTr.appendChild(tdAc);
+
+                    tbody.appendChild(rTr);
+                });
+
+                tbl.appendChild(tbody);
+                tblWrap.appendChild(tbl);
+                card.appendChild(tblWrap);
+                frag.appendChild(card);
+            });
+            duplicateModalContent.appendChild(frag);
+        }
+
+        duplicateCountBtn.addEventListener("click", () => {
+            if (currentDuplicateGroups.length === 0) return;
+            duplicateModalSearchInput.value = "";
+            renderDuplicateModalList();
+            duplicateModal.classList.remove("hidden");
+        });
+        closeDuplicateModalBtn.addEventListener("click", () => duplicateModal.classList.add("hidden"));
+        duplicateModal.addEventListener("click", (e) => {
+            if (e.target === duplicateModal) duplicateModal.classList.add("hidden");
+        });
+        duplicateModalSearchInput.addEventListener("input", renderDuplicateModalList);
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                detailModal.classList.add("hidden");
+                duplicateModal.classList.add("hidden");
+            }
+        });
+
         // ===== Events ตัวกรอง & ส่งออก =====
         document.querySelectorAll(".bucket-tab").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3351,6 +4148,7 @@
                 currentTablePage = 1;
                 if (activeBucket === "completed_new") {
                     selectedTeamKey = "";
+                    selectedTeamFilterMode = "group";
                     teamSummaryFilterSelect.value = "";
                 }
                 updateAllViews();
@@ -3375,6 +4173,7 @@
 
         teamSummaryFilterSelect.addEventListener("change", () => {
             selectedTeamKey = teamSummaryFilterSelect.value;
+            selectedTeamFilterMode = "group";
             syncTeamScopeWithSelectedKey();
             if (selectedTeamKey) {
                 if (teamSummaryRegionFilter.value) {
@@ -3391,6 +4190,7 @@
 
         clearTeamFilterBtn.addEventListener("click", () => {
             selectedTeamKey = "";
+            selectedTeamFilterMode = "group";
             teamSummaryLosOnly = false;
             teamSummarySearchInput.value = "";
             teamSummaryRegionFilter.value = "";
@@ -3402,7 +4202,7 @@
 
         document.querySelectorAll(".aging-range-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
-                activeAgingDays = Number(btn.dataset.agingDays) || 30;
+                activeAgingMode = btn.dataset.agingMode || "over30";
                 const followupJobs = transformedJobs.filter((j) => j.statusGroup === "scheduled_processing");
                 renderAgingSummary(followupJobs);
             });
@@ -3451,17 +4251,24 @@
         teamScopeFilter.addEventListener("change", () => {
             if (teamScopeFilter.value === "relax") {
                 selectedTeamKey = "";
+                selectedTeamFilterMode = "group";
                 teamSummaryFilterSelect.value = "";
             } else if (teamScopeFilter.value === "other") {
                 if (selectedTeamKey) {
-                    const selectedObj = transformedJobs.find((j) => j.contractTeamGroup === selectedTeamKey);
+                    const selectedObj = transformedJobs.find((j) =>
+                        selectedTeamFilterMode === "short"
+                            ? j.contractTeamShort === selectedTeamKey
+                            : j.contractTeamGroup === selectedTeamKey
+                    );
                     if (selectedObj && selectedObj.isRelaxTeam) {
                         selectedTeamKey = "";
+                        selectedTeamFilterMode = "group";
                         teamSummaryFilterSelect.value = "";
                     }
                 }
             } else {
                 selectedTeamKey = "";
+                selectedTeamFilterMode = "group";
                 teamSummaryFilterSelect.value = "";
             }
             currentTablePage = 1;
@@ -3503,6 +4310,7 @@
             currentTablePage = 1;
             if (selectedTeamKey) {
                 selectedTeamKey = "";
+                selectedTeamFilterMode = "group";
                 teamSummaryFilterSelect.value = "";
             }
             updateAllViews();
